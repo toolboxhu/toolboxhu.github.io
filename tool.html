@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Tool Workspace — TOOLBOX HUB</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#2563EB" />
+<meta name="description" content="TOOLBOX HUB — Powerful Tools. Simple. Fast. All-in-one browser-based PDF, Image, Text, Developer, QR, Calculator, Finance & Converter utilities." />
+<meta property="og:title" content="TOOLBOX HUB — Powerful Tools. Simple. Fast." />
+<meta property="og:description" content="Fast, privacy-first browser-based utilities for PDF, Image, Text, Developer, QR, Calculators & Converters." />
+<meta property="og:type" content="website" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<link rel="stylesheet" type="text/css" href="styles.css" />
+<script>
+(function(){
+  try{
+    var t=localStorage.getItem('tbh_theme');
+    if(!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t='dark';
+    if(t==='dark') document.documentElement.setAttribute('data-theme','dark');
+  }catch(e){}
+})();
+</script>
+<link rel="manifest" href="manifest.json" />
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("service-worker.js").catch(function(){});}</script>
+</head>
+<body>
+<aside class="tbh-sidebar" aria-label="Main Navigation">
+  <a href="index.html" class="tbh-side-brand">
+    <span class="tbh-logo-box"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18M10 13v2h4v-2"/></svg></span>
+    <div><div style="font-weight:900;font-size:15px;color:var(--text);">TOOLBOX HUB</div><div style="font-size:10.5px;color:var(--muted);">Powerful Tools. Simple. Fast.</div></div>
+  </a>
+  <a href="index.html" class="tbh-side-link" data-nav="index"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</a>
+  <a href="tools.html" class="tbh-side-link" data-nav="tools"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>All Tools</a>
+  <a href="favorites.html" class="tbh-side-link" data-nav="favorites"><svg viewBox="0 0 24 24"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg>Favorites</a>
+  <a href="history.html" class="tbh-side-link" data-nav="history"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>History</a>
+  <div class="tbh-side-section">Quick Categories</div>
+  <a href="tools.html?cat=PDF+Tools" class="tbh-side-link">PDF Tools</a>
+  <a href="tools.html?cat=Image+Tools" class="tbh-side-link">Image Tools</a>
+  <a href="tools.html?cat=Text+Tools" class="tbh-side-link">Text Tools</a>
+  <a href="tools.html?cat=Developer+Tools" class="tbh-side-link">Developer Tools</a>
+  <a href="tools.html?cat=QR+%26+Barcode" class="tbh-side-link">QR &amp; Barcode</a>
+  <a href="tools.html?cat=Calculator+Tools" class="tbh-side-link">Calculators</a>
+  <a href="tools.html?cat=Finance+Tools" class="tbh-side-link">Finance Tools</a>
+  <a href="tools.html?cat=Converters" class="tbh-side-link">Converters</a>
+</aside>
+
+<header class="tbh-header">
+  <a href="index.html" class="tbh-brand">
+    <span class="tbh-logo-box"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>
+    <span>TOOLBOX HUB<span class="tbh-brand-sub">Powerful Tools. Simple. Fast.</span></span>
+  </a>
+  <div class="tbh-header-search">
+    <span class="tbh-search-icon" style="left:12px;"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+    <input type="search" id="tbh-top-search" placeholder="Search 95+ tools (pdf, image, qr, emi, json...)" autocomplete="off" />
+  </div>
+  <div class="tbh-header-actions">
+    <a href="tools.html?focus=1" class="tbh-icon-btn" aria-label="Search tools" title="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+    <button type="button" class="tbh-icon-btn" id="tbh-theme-toggle" aria-label="Toggle dark mode" title="Toggle Theme"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+<main class="tbh-main" id="tbh-main">
+<div id="tw-root" style="max-width:860px;margin:0 auto;">
+  <div style="margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+    <a href="tools.html" style="font-size:13px;font-weight:700;">&larr; All Tools</a>
+    <div style="display:flex;gap:6px;">
+      <button type="button" id="tw-fav-btn" class="tbh-btn tbh-btn-outline tbh-btn-sm">☆ Favorite</button>
+      <button type="button" id="tw-share-btn" class="tbh-btn tbh-btn-outline tbh-btn-sm">Share</button>
+    </div>
+  </div>
+  <div class="tbh-card" id="tw-shell">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+      <div id="tw-ico" class="tbh-tool-ico" style="width:48px;height:48px;font-size:22px;">🧰</div>
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <h1 id="tw-title" style="font-size:20px;font-weight:900;line-height:1.2;">Loading tool...</h1>
+          <span id="tw-cat" class="tbh-pill tbh-pill-blue"></span>
+        </div>
+        <p id="tw-desc" style="font-size:13px;color:var(--muted);margin-top:2px;"></p>
+      </div>
+    </div>
+    <div class="tbh-privacy-note">🔒 Files are processed locally in your browser whenever possible.</div>
+    <div id="tw-err" class="tbh-alert tbh-alert-err"></div>
+    <div id="tw-input-area"></div>
+    <div id="tw-progress" class="tbh-progress"><div id="tw-progress-bar" class="tbh-progress-bar"></div></div>
+    <div id="tw-actions" class="tbh-btn-row"></div>
+    <div id="tw-result-area" class="tbh-result-box" style="display:none;"></div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  "use strict";
+  if(!window.TBH) return;
+  var params=new URLSearchParams(location.search);
+  var slug=params.get('slug')||'word-counter';
+  var tool=TBH.TOOLS.find(function(t){return t.slug===slug || t.id===slug;});
+  if(!tool){
+    document.getElementById('tw-title').textContent='Tool Not Found';
+    document.getElementById('tw-desc').textContent='The requested tool could not be found.';
+    document.getElementById('tw-input-area').innerHTML='<a href="tools.html" class="tbh-btn">Browse All Tools</a>';
+    return;
+  }
+
+  // Record history & update SEO metadata
+  TBH.addHistory(tool.id);
+  document.title=tool.name+' — TOOLBOX HUB';
+  var md=document.querySelector('meta[name="description"]');
+  if(md) md.setAttribute('content',tool.name+' — '+tool.description+' Free browser-based tool on TOOLBOX HUB.');
+  var ogt=document.querySelector('meta[property="og:title"]');
+  if(ogt) ogt.setAttribute('content',tool.name+' — TOOLBOX HUB');
+
+  document.getElementById('tw-ico').textContent=tool.icon;
+  document.getElementById('tw-title').textContent=tool.name;
+  document.getElementById('tw-cat').textContent=tool.category;
+  document.getElementById('tw-desc').textContent=tool.description;
+
+  var favBtn=document.getElementById('tw-fav-btn');
+  function syncFav(){favBtn.textContent=TBH.isFav(tool.id)?'★ Favorited':'☆ Favorite';}
+  syncFav();
+  favBtn.addEventListener('click',function(){TBH.toggleFav(tool.id);syncFav();});
+  document.getElementById('tw-share-btn').addEventListener('click',function(){TBH.shareTool(tool.name+' — TOOLBOX HUB',tool.description);});
+
+  var inArea=document.getElementById('tw-input-area');
+  var actArea=document.getElementById('tw-actions');
+  var resArea=document.getElementById('tw-result-area');
+  var errEl=document.getElementById('tw-err');
+  var progWrap=document.getElementById('tw-progress');
+  var progBar=document.getElementById('tw-progress-bar');
+
+  function setErr(m){errEl.textContent=m||'';}
+  function setProg(pct){
+    if(pct==null){progWrap.style.display='none';progBar.style.width='0%';return;}
+    progWrap.style.display='block';progBar.style.width=Math.min(100,Math.max(5,pct))+'%';
+  }
+  function showRes(html){resArea.innerHTML=html;resArea.style.display='block';}
+  function clearRes(){resArea.innerHTML='';resArea.style.display='none';setErr('');setProg(null);}
+
+  var MAX_BYTES=50*1024*1024;
+  function checkFile(f,acceptPrefix){
+    if(!f){setErr('Please select a file.');return false;}
+    if(f.size>MAX_BYTES){setErr('File is too large. Maximum supported size is 50 MB.');return false;}
+    if(acceptPrefix && f.type && f.type.indexOf(acceptPrefix)!==0){
+      setErr('Unable to process this file. Please select a valid '+acceptPrefix.replace('/','')+' file.');
+      return false;
+    }
+    return true;
+  }
+  function fmtBytes(b){
+    if(b<1024) return b+' B';
+    if(b<1048576) return (b/1024).toFixed(1)+' KB';
+    return (b/1048576).toFixed(2)+' MB';
+  }
+  function bindDrop(dzId,inpId,onFiles){
+    var dz=document.getElementById(dzId), fi=document.getElementById(inpId);
+    if(!dz||!fi) return;
+    dz.addEventListener('click',function(){fi.click();});
+    dz.addEventListener('dragover',function(e){e.preventDefault();dz.classList.add('dragover');});
+    dz.addEventListener('dragleave',function(){dz.classList.remove('dragover');});
+    dz.addEventListener('drop',function(e){
+      e.preventDefault();dz.classList.remove('dragover');
+      if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length) onFiles(e.dataTransfer.files);
+    });
+    fi.addEventListener('change',function(){if(fi.files&&fi.files.length) onFiles(fi.files);});
+  }
+
+  // Honest Coming Soon Handler
+  if(tool.status==='coming_soon'){
+    inArea.innerHTML='<div style="text-align:center;padding:28px 14px;"><span class="tbh-pill tbh-pill-warn" style="font-size:12px;padding:5px 12px;">Coming Soon</span><h3 style="margin:12px 0 6px;">In Active Development</h3><p style="font-size:13px;color:var(--muted);max-width:440px;margin:0 auto;">Reliable browser-only processing for '+TBH.esc(tool.name)+' is coming soon. We only enable tools that work accurately and fast on mobile devices.</p></div>';
+    return;
+  }
+
+  var id=tool.id;
+  var lastTextOutput='';
+  var lastBlobOutput=null;
+  var lastFilename='toolbox-hub-output.txt';
+
+  function setStdButtons(opts){
+    var h='';
+    if(opts.process) h+='<button type="button" id="btn-proc" class="tbh-btn">Process</button>';
+    if(opts.copy) h+='<button type="button" id="btn-copy" class="tbh-btn tbh-btn-outline">Copy</button>';
+    if(opts.download) h+='<button type="button" id="btn-dl" class="tbh-btn tbh-btn-accent">Download</button>';
+    h+='<button type="button" id="btn-reset" class="tbh-btn tbh-btn-outline">Reset</button>';
+    actArea.innerHTML=h;
+    if(opts.process) document.getElementById('btn-proc').addEventListener('click',opts.process);
+    if(opts.copy) document.getElementById('btn-copy').addEventListener('click',function(){TBH.copyText(lastTextOutput);});
+    if(opts.download) document.getElementById('btn-dl').addEventListener('click',function(){
+      if(lastBlobOutput) TBH.downloadBlob(lastBlobOutput,lastFilename);
+      else if(lastTextOutput) TBH.downloadBlob(new Blob([lastTextOutput],{type:'text/plain;charset=utf-8'}),lastFilename);
+      else setErr('Nothing to download yet.');
+    });
+    document.getElementById('btn-reset').addEventListener('click',function(){
+      lastTextOutput='';lastBlobOutput=null;clearRes();
+      if(opts.onReset) opts.onReset();
+    });
+  }
+
+  // =========================================================================
+  // 1. PDF TOOLS (Lazy-loaded pdf-lib & pdf.js)
+  // =========================================================================
+  var PDFLIB_URL='https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js';
+  var PDFJS_URL='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+  var PDFJS_WORKER='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  if(id.indexOf('pdf-')===0 || id==='jpg-to-pdf' || id==='img-to-pdf'){
+    var isMulti=(id==='pdf-merge'||id==='jpg-to-pdf'||id==='img-to-pdf');
+    var acceptAttr=(id==='jpg-to-pdf'||id==='img-to-pdf')?'image/jpeg,image/png,image/webp':'application/pdf';
+    var extraHtml='';
+    if(id==='pdf-extract'||id==='pdf-delete'||id==='pdf-split'){
+      extraHtml='<label class="tbh-label">Page Numbers / Range (e.g. 1,3-5) *</label><input class="tbh-input" id="pdf-pages" placeholder="e.g. 1-2 or 1,3,5" />';
+    }else if(id==='pdf-rotate'){
+      extraHtml='<label class="tbh-label">Rotation Angle</label><select class="tbh-select" id="pdf-angle"><option value="90">90° Clockwise</option><option value="180">180°</option><option value="270">270° Clockwise</option></select>';
+    }else if(id==='pdf-reorder'){
+      extraHtml='<label class="tbh-label">New Page Order (comma-separated, e.g. 3,1,2) *</label><input class="tbh-input" id="pdf-order" placeholder="e.g. 3,1,2" />';
+    }
+    inArea.innerHTML='<div class="tbh-dropzone" id="pdf-dz"><input type="file" id="pdf-file" accept="'+acceptAttr+'" '+(isMulti?'multiple':'')+' /><div style="font-size:28px;">📂</div><div style="font-weight:700;margin-top:4px;">Tap or Drag &amp; Drop '+(isMulti?'Files':'File')+' Here</div><div id="pdf-fname" style="font-size:12px;color:var(--muted);margin-top:4px;">Max 50 MB • Processed locally</div></div>'+extraHtml;
+
+    var selectedFiles=[];
+    bindDrop('pdf-dz','pdf-file',function(files){
+      selectedFiles=Array.prototype.slice.call(files);
+      document.getElementById('pdf-fname').textContent=selectedFiles.length+' file(s) selected ('+selectedFiles.map(function(f){return f.name;}).join(', ')+')';
+      setErr('');
+    });
+
+    function parsePageSpec(spec,maxP){
+      var out=[];
+      String(spec||'').split(',').forEach(function(part){
+        part=part.trim();if(!part)return;
+        if(part.indexOf('-')>-1){
+          var ab=part.split('-');var a=parseInt(ab[0],10),b=parseInt(ab[1],10);
+          if(!isNaN(a)&&!isNaN(b)){for(var k=Math.max(1,a);k<=Math.min(maxP,b);k++) out.push(k-1);}
+        }else{
+          var n=parseInt(part,10);if(!isNaN(n)&&n>=1&&n<=maxP) out.push(n-1);
+        }
+      });
+      return out;
+    }
+
+    setStdButtons({
+      process:async function(){
+        setErr('');clearRes();
+        if(!selectedFiles.length){setErr('Please select a file.');return;}
+        for(var i=0;i<selectedFiles.length;i++){if(!checkFile(selectedFiles[i])) return;}
+        try{
+          setProg(20);
+          if(id==='pdf-to-jpg'){
+            await TBH.loadScript(PDFJS_URL);
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS_WORKER;
+            setProg(45);
+            var buf=await selectedFiles[0].arrayBuffer();
+            var pdf=await window.pdfjsLib.getDocument({data:buf}).promise;
+            var html='<div style="font-weight:700;margin-bottom:10px;">Rendered '+pdf.numPages+' Page(s):</div><div style="display:grid;gap:12px;">';
+            for(var p=1;p<=Math.min(pdf.numPages,20);p++){
+              setProg(45+Math.round((p/pdf.numPages)*50));
+              var page=await pdf.getPage(p);
+              var vp=page.getViewport({scale:1.5});
+              var c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
+              await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+              var dataUrl=c.toDataURL('image/jpeg',0.9);
+              html+='<div style="background:var(--surface);padding:10px;border-radius:12px;border:1px solid var(--border);"><img src="'+dataUrl+'" style="width:100%;border-radius:8px;margin-bottom:8px;" /><a href="'+dataUrl+'" download="page-'+p+'.jpg" class="tbh-btn tbh-btn-sm">Download Page '+p+' JPG</a></div>';
+            }
+            html+='</div>';
+            setProg(100);showRes(html);setTimeout(function(){setProg(null);},400);
+            return;
+          }
+
+          await TBH.loadScript(PDFLIB_URL);
+          var PDFDocument=window.PDFLib.PDFDocument, degrees=window.PDFLib.degrees;
+          setProg(50);
+
+          if(id==='jpg-to-pdf'||id==='img-to-pdf'){
+            var doc=await PDFDocument.create();
+            for(var k=0;k<selectedFiles.length;k++){
+              var f=selectedFiles[k], bytes=await f.arrayBuffer();
+              var img=f.type==='image/png'?await doc.embedPng(bytes):await doc.embedJpg(bytes);
+              var pg=doc.addPage([img.width,img.height]);
+              pg.drawImage(img,{x:0,y:0,width:img.width,height:img.height});
+            }
+            var outBytes=await doc.save();
+            lastBlobOutput=new Blob([outBytes],{type:'application/pdf'});
+            lastFilename='toolbox-images.pdf';
+            setProg(100);showRes('<b>PDF Created!</b> '+selectedFiles.length+' image(s) combined ('+fmtBytes(outBytes.byteLength)+'). Click <b>Download</b>.');
+          }else if(id==='pdf-merge'){
+            if(selectedFiles.length<2){setErr('Please select at least 2 PDF files to merge.');setProg(null);return;}
+            var merged=await PDFDocument.create();
+            for(var m=0;m<selectedFiles.length;m++){
+              var src=await PDFDocument.load(await selectedFiles[m].arrayBuffer());
+              var copied=await merged.copyPages(src,src.getPageIndices());
+              copied.forEach(function(pg){merged.addPage(pg);});
+            }
+            var mBytes=await merged.save();
+            lastBlobOutput=new Blob([mBytes],{type:'application/pdf'});
+            lastFilename='merged.pdf';
+            setProg(100);showRes('<b>Merged Successfully!</b> Total pages: '+merged.getPageCount()+' ('+fmtBytes(mBytes.byteLength)+'). Click <b>Download</b>.');
+          }else if(id==='pdf-metadata'){
+            var mdoc=await PDFDocument.load(await selectedFiles[0].arrayBuffer(),{ignoreEncryption:true});
+            var rows=[
+              ['File Name',selectedFiles[0].name],
+              ['File Size',fmtBytes(selectedFiles[0].size)],
+              ['Pages',String(mdoc.getPageCount())],
+              ['Title',mdoc.getTitle()||'—'],
+              ['Author',mdoc.getAuthor()||'—'],
+              ['Subject',mdoc.getSubject()||'—'],
+              ['Creator',mdoc.getCreator()||'—'],
+              ['Producer',mdoc.getProducer()||'—']
+            ];
+            lastTextOutput=rows.map(function(r){return r[0]+': '+r[1];}).join('\n');
+            setProg(100);
+            showRes('<div class="tbh-table-wrap"><table class="tbh-table">'+rows.map(function(r){return '<tr><th>'+TBH.esc(r[0])+'</th><td>'+TBH.esc(r[1])+'</td></tr>';}).join('')+'</table></div>');
+          }else if(id==='pdf-compress'){
+            var cdoc=await PDFDocument.load(await selectedFiles[0].arrayBuffer());
+            var cBytes=await cdoc.save({useObjectStreams:true});
+            lastBlobOutput=new Blob([cBytes],{type:'application/pdf'});
+            lastFilename='compressed-'+selectedFiles[0].name;
+            setProg(100);
+            showRes('<b>PDF Optimized!</b> Original: '+fmtBytes(selectedFiles[0].size)+' &rarr; New: '+fmtBytes(cBytes.byteLength)+'. Click <b>Download</b>.');
+          }else if(id==='pdf-rotate'){
+            var rdoc=await PDFDocument.load(await selectedFiles[0].arrayBuffer());
+            var ang=parseInt(document.getElementById('pdf-angle').value,10)||90;
+            rdoc.getPages().forEach(function(pg){pg.setRotation(degrees((pg.getRotation().angle+ang)%360));});
+            var rBytes=await rdoc.save();
+            lastBlobOutput=new Blob([rBytes],{type:'application/pdf'});
+            lastFilename='rotated-'+selectedFiles[0].name;
+            setProg(100);showRes('<b>Rotated '+ang+'°!</b> Click <b>Download</b>.');
+          }else if(id==='pdf-extract'||id==='pdf-split'){
+            var edoc=await PDFDocument.load(await selectedFiles[0].arrayBuffer());
+            var spec=document.getElementById('pdf-pages').value||'1';
+            var idxs=parsePageSpec(spec,edoc.getPageCount());
+            if(!idxs.length){setErr('Please enter valid page numbers (1 to '+edoc.getPageCount()+').');setProg(null);return;}
+            var ndoc=await PDFDocument.create();
+            var cps=await ndoc.copyPages(edoc,idxs);cps.forEach(function(p){ndoc.addPage(p);});
+            var eBytes=await ndoc.save();
+            lastBlobOutput=new Blob([eBytes],{type:'application/pdf'});
+            lastFilename='extracted-'+selectedFiles[0].name;
+            setProg(100);showRes('<b>Extracted '+idxs.length+' page(s)!</b> Click <b>Download</b>.');
+          }else if(id==='pdf-delete'){
+            var ddoc=await PDFDocument.load(await selectedFiles[0].arrayBuffer());
+            var dspec=document.getElementById('pdf-pages').value;
+            var rem=parsePageSpec(dspec,ddoc.getPageCount());
+            var keep=[];
+            for(var di=0;di<ddoc.getPageCount();di++){if(rem.indexOf(di)===-1) keep.push(di);}
+            if(!keep.length){setErr('Cannot delete all pages of a PDF.');setProg(null);return;}
+            var kdoc=await PDFDocument.create();
+            var kps=await kdoc.copyPages(ddoc,keep);kps.forEach(function(p){kdoc.addPage(p);});
+            var dBytes=await kdoc.save();
+            lastBlobOutput=new Blob([dBytes],{type:'application/pdf'});
+            lastFilename='trimmed-'+selectedFiles[0].name;
+            setProg(100);showRes('<b>Removed '+rem.length+' page(s)!</b> Remaining: '+keep.length+'. Click <b>Download</b>.');
+          }else if(id==='pdf-reorder'){
+            var odoc=await PDFDocument.load(await selectedFiles[0].arrayBuffer());
+            var ospec=document.getElementById('pdf-order').value;
+            var oidxs=parsePageSpec(ospec,odoc.getPageCount());
+            if(!oidxs.length){setErr('Please enter a valid page order (1 to '+odoc.getPageCount()+').');setProg(null);return;}
+            var ordoc=await PDFDocument.create();
+            var ops=await ordoc.copyPages(odoc,oidxs);ops.forEach(function(p){ordoc.addPage(p);});
+            var oBytes=await ordoc.save();
+            lastBlobOutput=new Blob([oBytes],{type:'application/pdf'});
+            lastFilename='reordered-'+selectedFiles[0].name;
+            setProg(100);showRes('<b>Reordered '+oidxs.length+' page(s)!</b> Click <b>Download</b>.');
+          }
+          setTimeout(function(){setProg(null);},400);
+        }catch(ex){
+          setProg(null);setErr('Unable to process this file. Please ensure it is not password-protected.');
+        }
+      },
+      download:id!=='pdf-metadata'&&id!=='pdf-to-jpg',
+      copy:id==='pdf-metadata',
+      onReset:function(){selectedFiles=[];document.getElementById('pdf-fname').textContent='Max 50 MB • Processed locally';}
+    });
+    return;
+  }
+
+  // =========================================================================
+  // 2. IMAGE TOOLS (100% Local HTML5 Canvas)
+  // =========================================================================
+  if(['img-compress','img-resize','img-crop','jpg-to-png','png-to-jpg','webp-conv','img-meta','img-dim','base64-img','favicon-gen','color-picker'].indexOf(id)>-1){
+    if(id==='color-picker'){
+      inArea.innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;"><div><label class="tbh-label">Pick Any Color</label><input type="color" id="cp-color" value="#2563EB" style="width:100%;height:54px;border-radius:12px;border:1px solid var(--border);cursor:pointer;" /></div><div><label class="tbh-label">Or Upload Image to Sample</label><input type="file" id="cp-img" accept="image/*" class="tbh-input" /></div></div><canvas id="cp-canvas" style="display:none;max-width:100%;border-radius:12px;cursor:crosshair;border:1px solid var(--border);margin-bottom:10px;"></canvas>';
+      function showColor(hex){
+        hex=hex.toUpperCase();
+        var r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+        var rn=r/255,gn=g/255,bn=b/255,mx=Math.max(rn,gn,bn),mn=Math.min(rn,gn,bn),h=0,s=0,l=(mx+mn)/2;
+        if(mx!==mn){var d=mx-mn;s=l>0.5?d/(2-mx-mn):d/(mx+mn);if(mx===rn)h=(gn-bn)/d+(gn<bn?6:0);else if(mx===gn)h=(bn-rn)/d+2;else h=(rn-gn)/d+4;h=Math.round(h*60);}
+        var rgb='rgb('+r+', '+g+', '+b+')', hsl='hsl('+h+', '+Math.round(s*100)+'%, '+Math.round(l*100)+'%)';
+        lastTextOutput='HEX: '+hex+'\nRGB: '+rgb+'\nHSL: '+hsl;
+        showRes('<div style="display:flex;align-items:center;gap:14px;"><div style="width:56px;height:56px;border-radius:14px;background:'+hex+';border:1px solid var(--border);"></div><div><div><b>HEX:</b> '+hex+'</div><div><b>RGB:</b> '+rgb+'</div><div><b>HSL:</b> '+hsl+'</div></div></div>');
+      }
+      document.getElementById('cp-color').addEventListener('input',function(e){showColor(e.target.value);});
+      document.getElementById('cp-img').addEventListener('change',function(e){
+        var f=e.target.files[0];if(!f)return;
+        var img=new Image();img.onload=function(){
+          var cv=document.getElementById('cp-canvas');cv.style.display='block';
+          var sc=Math.min(1,600/img.width);cv.width=img.width*sc;cv.height=img.height*sc;
+          cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+        };img.src=URL.createObjectURL(f);
+      });
+      document.getElementById('cp-canvas').addEventListener('click',function(e){
+        var cv=e.target,rect=cv.getBoundingClientRect();
+        var x=Math.floor((e.clientX-rect.left)*(cv.width/rect.width));
+        var y=Math.floor((e.clientY-rect.top)*(cv.height/rect.height));
+        var px=cv.getContext('2d').getImageData(x,y,1,1).data;
+        var hex='#'+[px[0],px[1],px[2]].map(function(v){return v.toString(16).padStart(2,'0');}).join('');
+        document.getElementById('cp-color').value=hex;showColor(hex);
+      });
+      setStdButtons({copy:true});showColor('#2563EB');return;
+    }
+
+    var optsHtml='';
+    if(id==='img-compress') optsHtml='<label class="tbh-label">Quality: <span id="q-val">75</span>%</label><input type="range" id="img-q" min="10" max="95" value="75" style="width:100%;margin-bottom:12px;" oninput="document.getElementById(\'q-val\').textContent=this.value" />';
+    else if(id==='img-resize') optsHtml='<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"><div><label class="tbh-label">Width (px)</label><input class="tbh-input" type="number" id="img-w" value="800" /></div><div><label class="tbh-label">Height (px)</label><input class="tbh-input" type="number" id="img-h" value="600" /></div></div>';
+    else if(id==='img-crop') optsHtml='<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;"><div><label class="tbh-label">Start X (px)</label><input class="tbh-input" type="number" id="cr-x" value="0" /></div><div><label class="tbh-label">Start Y (px)</label><input class="tbh-input" type="number" id="cr-y" value="0" /></div><div><label class="tbh-label">Crop Width (px)</label><input class="tbh-input" type="number" id="cr-w" value="400" /></div><div><label class="tbh-label">Crop Height (px)</label><input class="tbh-input" type="number" id="cr-h" value="400" /></div></div>';
+    else if(id==='webp-conv') optsHtml='<label class="tbh-label">Output Format</label><select class="tbh-select" id="img-fmt"><option value="image/webp">WEBP</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select>';
+    else if(id==='base64-img') optsHtml='<label class="tbh-label">Or Paste Base64 Data URI to Preview Image</label><textarea class="tbh-textarea" id="b64-in" placeholder="data:image/png;base64,..."></textarea>';
+
+    inArea.innerHTML='<div class="tbh-dropzone" id="img-dz"><input type="file" id="img-file" accept="image/*" /><div style="font-size:28px;">🖼️</div><div style="font-weight:700;">Tap or Drag &amp; Drop Image Here</div><div id="img-fname" style="font-size:12px;color:var(--muted);margin-top:4px;">JPG, PNG, WEBP • Local Canvas Processing</div></div>'+optsHtml;
+
+    var curFile=null, curImg=null;
+    bindDrop('img-dz','img-file',function(files){
+      curFile=files[0];
+      if(!checkFile(curFile,'image/')) return;
+      document.getElementById('img-fname').textContent=curFile.name+' ('+fmtBytes(curFile.size)+')';
+      var img=new Image();
+      img.onload=function(){
+        curImg=img;
+        if(document.getElementById('img-w')){document.getElementById('img-w').value=img.width;document.getElementById('img-h').value=img.height;}
+        if(document.getElementById('cr-w')){document.getElementById('cr-w').value=Math.min(img.width,500);document.getElementById('cr-h').value=Math.min(img.height,500);}
+      };
+      img.src=URL.createObjectURL(curFile);
+    });
+
+    setStdButtons({
+      process:function(){
+        setErr('');clearRes();
+        if(id==='base64-img' && !curFile){
+          var b64=(document.getElementById('b64-in').value||'').trim();
+          if(!b64){setErr('Please select an image or paste a Base64 string.');return;}
+          showRes('<img src="'+TBH.esc(b64)+'" style="max-width:100%;border-radius:10px;" />');return;
+        }
+        if(!curFile||!curImg){setErr('Please select a file.');return;}
+        if(id==='img-meta'||id==='img-dim'){
+          var mp=((curImg.width*curImg.height)/1000000).toFixed(2);
+          var gcd=function(a,b){return b?gcd(b,a%b):a;};
+          var g=gcd(curImg.width,curImg.height);
+          var info=[['File Name',curFile.name],['File Size',fmtBytes(curFile.size)],['MIME Type',curFile.type||'image'],['Dimensions',curImg.width+' × '+curImg.height+' px'],['Megapixels',mp+' MP'],['Aspect Ratio',(curImg.width/g)+':'+(curImg.height/g)],['Orientation',curImg.width>=curImg.height?'Landscape':'Portrait']];
+          lastTextOutput=info.map(function(r){return r[0]+': '+r[1];}).join('\n');
+          showRes('<div class="tbh-table-wrap"><table class="tbh-table">'+info.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+TBH.esc(r[1])+'</td></tr>';}).join('')+'</table></div>');
+          return;
+        }
+        if(id==='base64-img'){
+          var fr=new FileReader();
+          fr.onload=function(){
+            lastTextOutput=fr.result;
+            showRes('<textarea class="tbh-textarea" readonly>'+TBH.esc(fr.result)+'</textarea>');
+          };
+          fr.readAsDataURL(curFile);return;
+        }
+        if(id==='favicon-gen'){
+          var sizes=[16,32,48,180];
+          var html='<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">';
+          sizes.forEach(function(sz){
+            var c=document.createElement('canvas');c.width=sz;c.height=sz;
+            c.getContext('2d').drawImage(curImg,0,0,sz,sz);
+            var u=c.toDataURL('image/png');
+            html+='<div class="tbh-stat-box"><img src="'+u+'" style="width:48px;height:48px;image-rendering:pixelated;border-radius:8px;margin-bottom:6px;" /><div style="font-weight:700;font-size:12px;">'+sz+'×'+sz+' PNG</div><a href="'+u+'" download="favicon-'+sz+'x'+sz+'.png" class="tbh-btn tbh-btn-sm" style="margin-top:6px;">Download</a></div>';
+          });
+          showRes(html+'</div>');return;
+        }
+
+        var cv=document.createElement('canvas'), ctx=cv.getContext('2d');
+        var mime='image/jpeg', q=0.88, ext='jpg';
+        if(id==='jpg-to-png'){mime='image/png';ext='png';}
+        else if(id==='png-to-jpg'){mime='image/jpeg';ext='jpg';}
+        else if(id==='webp-conv'){mime=document.getElementById('img-fmt').value;ext=mime.split('/')[1].replace('jpeg','jpg');}
+        else if(id==='img-compress'){q=(parseInt(document.getElementById('img-q').value,10)||75)/100;mime='image/jpeg';ext='jpg';}
+
+        if(id==='img-resize'){
+          cv.width=Math.max(1,parseInt(document.getElementById('img-w').value,10)||curImg.width);
+          cv.height=Math.max(1,parseInt(document.getElementById('img-h').value,10)||curImg.height);
+          ctx.drawImage(curImg,0,0,cv.width,cv.height);
+        }else if(id==='img-crop'){
+          var sx=parseInt(document.getElementById('cr-x').value,10)||0;
+          var sy=parseInt(document.getElementById('cr-y').value,10)||0;
+          var sw=Math.max(1,parseInt(document.getElementById('cr-w').value,10)||300);
+          var sh=Math.max(1,parseInt(document.getElementById('cr-h').value,10)||300);
+          cv.width=sw;cv.height=sh;
+          ctx.drawImage(curImg,sx,sy,sw,sh,0,0,sw,sh);
+        }else{
+          cv.width=curImg.width;cv.height=curImg.height;
+          if(mime==='image/jpeg'){ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,cv.width,cv.height);}
+          ctx.drawImage(curImg,0,0);
+        }
+        cv.toBlob(function(blob){
+          if(!blob){setErr('Unable to process this file.');return;}
+          lastBlobOutput=blob;lastFilename='toolbox-'+id+'.'+ext;
+          var u=URL.createObjectURL(blob);
+          showRes('<div style="margin-bottom:8px;font-size:13px;"><b>Done!</b> Original: '+fmtBytes(curFile.size)+' &rarr; Output: <b>'+fmtBytes(blob.size)+'</b> ('+cv.width+'×'+cv.height+'px)</div><img src="'+u+'" style="max-width:100%;max-height:320px;border-radius:10px;border:1px solid var(--border);" />');
+        },mime,q);
+      },
+      copy:id==='img-meta'||id==='img-dim'||id==='base64-img',
+      download:['img-meta','img-dim','favicon-gen'].indexOf(id)===-1,
+      onReset:function(){curFile=null;curImg=null;document.getElementById('img-fname').textContent='JPG, PNG, WEBP • Local Canvas Processing';}
+    });
+    return;
+  }
+
+  // =========================================================================
+  // 3. TEXT TOOLS (13 Tools)
+  // =========================================================================
+  if(['word-counter','char-counter','text-upper','text-lower','text-title','remove-dupes','sort-lines','remove-blanks','find-replace','text-cleaner','url-extract','email-extract','num-extract','slug-gen','doc-md'].indexOf(id)>-1){
+    var extra='';
+    if(id==='find-replace') extra='<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"><div><label class="tbh-label">Find</label><input class="tbh-input" id="fr-find" placeholder="Search text..." /></div><div><label class="tbh-label">Replace With</label><input class="tbh-input" id="fr-rep" placeholder="Replacement..." /></div></div>';
+    else if(id==='sort-lines') extra='<label class="tbh-label">Sort Mode</label><select class="tbh-select" id="sort-mode"><option value="az">A → Z</option><option value="za">Z → A</option><option value="num">Numeric (Low → High)</option><option value="rev">Reverse Order</option></select>';
+    inArea.innerHTML='<label class="tbh-label">Input Text</label><textarea class="tbh-textarea" id="txt-in" placeholder="Type or paste your text here..."></textarea>'+extra;
+
+    function runText(){
+      setErr('');
+      var v=document.getElementById('txt-in').value||'';
+      if(id==='word-counter'||id==='char-counter'){
+        var words=v.trim()?v.trim().split(/\s+/).length:0;
+        var chars=v.length, noSp=v.replace(/\s/g,'').length;
+        var sents=v.trim()?v.split(/[.!?]+/).filter(Boolean).length:0;
+        var paras=v.trim()?v.split(/\n\s*\n/).filter(Boolean).length:0;
+        var readMin=Math.max(1,Math.ceil(words/200));
+        lastTextOutput='Words: '+words+', Characters: '+chars+' (No spaces: '+noSp+'), Sentences: '+sents+', Paragraphs: '+paras;
+        showRes('<div class="tbh-stat-grid"><div class="tbh-stat-box"><div class="tbh-stat-val">'+words+'</div><div class="tbh-stat-lbl">Words</div></div><div class="tbh-stat-box"><div class="tbh-stat-val">'+chars+'</div><div class="tbh-stat-lbl">Characters</div></div><div class="tbh-stat-box"><div class="tbh-stat-val">'+noSp+'</div><div class="tbh-stat-lbl">No Spaces</div></div><div class="tbh-stat-box"><div class="tbh-stat-val">'+(words?readMin+' min':'0 min')+'</div><div class="tbh-stat-lbl">Reading Time</div></div></div><div style="font-size:12px;color:var(--muted);">Sentences: <b>'+sents+'</b> &bull; Paragraphs: <b>'+paras+'</b></div>');
+        return;
+      }
+      var out='';
+      if(id==='text-upper') out=v.toUpperCase();
+      else if(id==='text-lower') out=v.toLowerCase();
+      else if(id==='text-title') out=v.toLowerCase().replace(/(^|\s)\S/g,function(c){return c.toUpperCase();});
+      else if(id==='remove-dupes'){var seen={};out=v.split(/\r?\n/).filter(function(l){if(seen[l])return false;seen[l]=1;return true;}).join('\n');}
+      else if(id==='sort-lines'){
+        var lines=v.split(/\r?\n/), m=document.getElementById('sort-mode').value;
+        if(m==='az') lines.sort(function(a,b){return a.localeCompare(b);});
+        else if(m==='za') lines.sort(function(a,b){return b.localeCompare(a);});
+        else if(m==='num') lines.sort(function(a,b){return (parseFloat(a)||0)-(parseFloat(b)||0);});
+        else lines.reverse();
+        out=lines.join('\n');
+      }else if(id==='remove-blanks') out=v.split(/\r?\n/).filter(function(l){return l.trim().length>0;}).join('\n');
+      else if(id==='find-replace'){
+        var f=document.getElementById('fr-find').value, r=document.getElementById('fr-rep').value;
+        out=f?v.split(f).join(r):v;
+      }else if(id==='text-cleaner') out=v.replace(/<[^>]*>/g,'').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
+      else if(id==='url-extract') out=Array.from(new Set(v.match(/https?:\/\/[^\s"'<>]+/gi)||[])).join('\n')||'No URLs found.';
+      else if(id==='email-extract') out=Array.from(new Set(v.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g)||[])).join('\n')||'No emails found.';
+      else if(id==='num-extract') out=(v.match(/-?\d+(\.\d+)?/g)||[]).join('\n')||'No numbers found.';
+      else if(id==='slug-gen') out=v.toLowerCase().trim().replace(/[^a-z0-9\s-]/g,'').replace(/\s+/g,'-').replace(/-+/g,'-');
+      else if(id==='doc-md'){
+        var safe=TBH.esc(v)
+          .replace(/^### (.*)$/gm,'<h3>$1</h3>')
+          .replace(/^## (.*)$/gm,'<h2>$1</h2>')
+          .replace(/^# (.*)$/gm,'<h1>$1</h1>')
+          .replace(/\*\*(.*?)\*\*/g,'<b>$1</b>')
+          .replace(/\*(.*?)\*/g,'<i>$1</i>')
+          .replace(/`(.*?)`/g,'<code style="background:var(--surface);padding:2px 5px;border-radius:5px;">$1</code>')
+          .replace(/\n/g,'<br/>');
+        lastTextOutput=safe;showRes('<div style="line-height:1.7;">'+safe+'</div>');return;
+      }
+      lastTextOutput=out;lastFilename=id+'.txt';
+      showRes('<label class="tbh-label">Result</label><textarea class="tbh-textarea" readonly>'+TBH.esc(out)+'</textarea>');
+    }
+    if(id==='word-counter'||id==='char-counter'||id==='doc-md') document.getElementById('txt-in').addEventListener('input',runText);
+    setStdButtons({process:runText,copy:true,download:true,onReset:function(){document.getElementById('txt-in').value='';}});
+    return;
+  }
+
+  // =========================================================================
+  // 4. DEVELOPER, SECURITY, COLOR, CSS, SEO, WEB, FILE CHECKSUM TOOLS
+  // =========================================================================
+  if(['json-format','json-validate','json-minify','xml-format','yaml-to-json','base64-enc','base64-dec','url-enc','url-dec','html-enc','html-dec','jwt-dec','uuid-gen','hash-gen','unix-ts','regex-test','html-format','css-format','css-minify','sql-format','hex-rgb','pass-gen','css-gradient','seo-meta','web-ua','file-checksum'].indexOf(id)>-1){
+    if(id==='uuid-gen'){
+      inArea.innerHTML='<label class="tbh-label">How many UUIDs?</label><input class="tbh-input" type="number" id="u-cnt" value="5" min="1" max="100" />';
+      function genUuid(){
+        var n=Math.min(100,Math.max(1,parseInt(document.getElementById('u-cnt').value,10)||5));
+        var list=[];
+        for(var i=0;i<n;i++){
+          if(crypto&&crypto.randomUUID) list.push(crypto.randomUUID());
+          else list.push('xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0,v=c==='x'?r:(r&0x3|0x8);return v.toString(16);}));
+        }
+        lastTextOutput=list.join('\n');showRes('<textarea class="tbh-textarea" readonly>'+TBH.esc(lastTextOutput)+'</textarea>');
+      }
+      setStdButtons({process:genUuid,copy:true,download:true});genUuid();return;
+    }
+    if(id==='pass-gen'){
+      inArea.innerHTML='<label class="tbh-label">Length: <span id="pl-v">16</span></label><input type="range" id="pl-len" min="6" max="64" value="16" style="width:100%;margin-bottom:10px;" oninput="document.getElementById(\'pl-v\').textContent=this.value" /><div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:10px;font-size:13px;font-weight:600;"><label><input type="checkbox" id="pl-up" checked /> Uppercase</label><label><input type="checkbox" id="pl-num" checked /> Numbers</label><label><input type="checkbox" id="pl-sym" checked /> Symbols</label></div>';
+      function genPass(){
+        var len=parseInt(document.getElementById('pl-len').value,10)||16;
+        var chars='abcdefghijklmnopqrstuvwxyz';
+        if(document.getElementById('pl-up').checked) chars+='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        if(document.getElementById('pl-num').checked) chars+='0123456789';
+        if(document.getElementById('pl-sym').checked) chars+='!@#$%^&*()-_=+[]{}';
+        var arr=new Uint32Array(len);crypto.getRandomValues(arr);
+        var p='';for(var i=0;i<len;i++) p+=chars[arr[i]%chars.length];
+        lastTextOutput=p;showRes('<div style="font-family:monospace;font-size:18px;font-weight:800;padding:8px;">'+TBH.esc(p)+'</div>');
+      }
+      setStdButtons({process:genPass,copy:true});genPass();return;
+    }
+    if(id==='unix-ts'){
+      inArea.innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"><div><label class="tbh-label">Unix Timestamp (seconds)</label><input class="tbh-input" type="number" id="ts-in" value="'+Math.floor(Date.now()/1000)+'" /></div><div><label class="tbh-label">Or Pick Date/Time</label><input class="tbh-input" type="datetime-local" id="ts-dt" /></div></div>';
+      function runTs(){
+        var ts=parseInt(document.getElementById('ts-in').value,10);
+        var dtVal=document.getElementById('ts-dt').value;
+        var d=dtVal?new Date(dtVal):new Date(ts*1000);
+        var sec=Math.floor(d.getTime()/1000);
+        lastTextOutput='Unix: '+sec+'\nUTC: '+d.toUTCString()+'\nLocal: '+d.toLocaleString();
+        showRes('<div><b>Unix (Seconds):</b> '+sec+'</div><div><b>UTC:</b> '+TBH.esc(d.toUTCString())+'</div><div><b>Local:</b> '+TBH.esc(d.toLocaleString())+'</div>');
+      }
+      setStdButtons({process:runTs,copy:true});runTs();return;
+    }
+    if(id==='regex-test'){
+      inArea.innerHTML='<div style="display:grid;grid-template-columns:3fr 1fr;gap:10px;"><div><label class="tbh-label">Regular Expression Pattern</label><input class="tbh-input" id="rx-pat" placeholder="e.g. \\b\\w+@\\w+\\.\\w+\\b" /></div><div><label class="tbh-label">Flags</label><input class="tbh-input" id="rx-flg" value="gi" /></div></div><label class="tbh-label">Test String</label><textarea class="tbh-textarea" id="rx-txt" placeholder="Enter text to test against regex..."></textarea>';
+      setStdButtons({process:function(){
+        setErr('');
+        try{
+          var re=new RegExp(document.getElementById('rx-pat').value,document.getElementById('rx-flg').value);
+          var txt=document.getElementById('rx-txt').value||'';
+          var m=txt.match(re)||[];
+          lastTextOutput=m.join('\n');
+          showRes('<div><b>Matches Found:</b> '+m.length+'</div><pre style="margin-top:8px;white-space:pre-wrap;font-size:12.5px;">'+TBH.esc(m.join('\n')||'No matches')+'</pre>');
+        }catch(ex){setErr('Invalid regular expression pattern.');}
+      },copy:true});return;
+    }
+    if(id==='hex-rgb'){
+      inArea.innerHTML='<label class="tbh-label">Enter HEX (#2563EB) or RGB (37, 99, 235)</label><input class="tbh-input" id="hr-in" value="#2563EB" />';
+      function runHr(){
+        setErr('');var v=(document.getElementById('hr-in').value||'').trim();
+        var r,g,b,hex;
+        if(/^#?[0-9a-f]{6}$/i.test(v)){
+          hex=v.charAt(0)==='#'?v.toUpperCase():'#'+v.toUpperCase();
+          r=parseInt(hex.slice(1,3),16);g=parseInt(hex.slice(3,5),16);b=parseInt(hex.slice(5,7),16);
+        }else{
+          var m=v.match(/(\d+)\D+(\d+)\D+(\d+)/);
+          if(!m){setErr('Enter a valid HEX (#RRGGBB) or RGB (R, G, B) color.');return;}
+          r=Math.min(255,+m[1]);g=Math.min(255,+m[2]);b=Math.min(255,+m[3]);
+          hex='#'+[r,g,b].map(function(x){return x.toString(16).padStart(2,'0');}).join('').toUpperCase();
+        }
+        lastTextOutput='HEX: '+hex+'\nRGB: rgb('+r+', '+g+', '+b+')';
+        showRes('<div style="display:flex;align-items:center;gap:12px;"><div style="width:48px;height:48px;border-radius:12px;background:'+hex+';border:1px solid var(--border);"></div><div><b>HEX:</b> '+hex+'<br/><b>RGB:</b> rgb('+r+', '+g+', '+b+')</div></div>');
+      }
+      setStdButtons({process:runHr,copy:true});runHr();return;
+    }
+    if(id==='css-gradient'){
+      inArea.innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;"><div><label class="tbh-label">Color 1</label><input type="color" id="cg-1" value="#2563EB" class="tbh-input" style="padding:4px;" /></div><div><label class="tbh-label">Color 2</label><input type="color" id="cg-2" value="#7C3AED" class="tbh-input" style="padding:4px;" /></div><div><label class="tbh-label">Angle (deg)</label><input type="number" id="cg-a" value="135" class="tbh-input" /></div></div>';
+      function runGrad(){
+        var css='background: linear-gradient('+(document.getElementById('cg-a').value||135)+'deg, '+document.getElementById('cg-1').value+', '+document.getElementById('cg-2').value+');';
+        lastTextOutput=css;
+        showRes('<div style="height:100px;border-radius:12px;'+css+'margin-bottom:10px;"></div><code style="font-size:13px;">'+TBH.esc(css)+'</code>');
+      }
+      setStdButtons({process:runGrad,copy:true});runGrad();return;
+    }
+    if(id==='seo-meta'){
+      inArea.innerHTML='<label class="tbh-label">Page Title</label><input class="tbh-input" id="sm-t" placeholder="My Awesome Page" /><label class="tbh-label">Meta Description</label><textarea class="tbh-textarea" style="min-height:80px;" id="sm-d" placeholder="Short summary (150-160 chars)"></textarea><label class="tbh-label">Keywords (comma separated)</label><input class="tbh-input" id="sm-k" placeholder="tools, online, fast" />';
+      setStdButtons({process:function(){
+        var t=document.getElementById('sm-t').value||'Page Title';
+        var d=document.getElementById('sm-d').value||'Page description';
+        var k=document.getElementById('sm-k').value||'';
+        var out='<title>'+t+'</title>\n<meta name="description" content="'+d+'" />\n'+(k?'<meta name="keywords" content="'+k+'" />\n':'')+'<meta property="og:title" content="'+t+'" />\n<meta property="og:description" content="'+d+'" />';
+        lastTextOutput=out;showRes('<textarea class="tbh-textarea" readonly>'+TBH.esc(out)+'</textarea>');
+      },copy:true});return;
+    }
+    if(id==='web-ua'){
+      var info=[['User Agent',navigator.userAgent],['Language',navigator.language],['Platform',navigator.platform||'—'],['Screen',screen.width+' × '+screen.height],['Viewport',window.innerWidth+' × '+window.innerHeight],['Pixel Ratio',String(window.devicePixelRatio||1)],['Online',navigator.onLine?'Yes':'No']];
+      lastTextOutput=info.map(function(r){return r[0]+': '+r[1];}).join('\n');
+      showRes('<div class="tbh-table-wrap"><table class="tbh-table">'+info.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+TBH.esc(r[1])+'</td></tr>';}).join('')+'</table></div>');
+      setStdButtons({copy:true});return;
+    }
+    if(id==='file-checksum'){
+      inArea.innerHTML='<div class="tbh-dropzone" id="fc-dz"><input type="file" id="fc-file" /><div style="font-size:28px;">🔏</div><div style="font-weight:700;">Select Any File to Compute SHA-256</div><div id="fc-fname" style="font-size:12px;color:var(--muted);margin-top:4px;">Computed locally via Web Crypto API</div></div>';
+      var fcFile=null;
+      bindDrop('fc-dz','fc-file',function(fs){fcFile=fs[0];document.getElementById('fc-fname').textContent=fcFile.name+' ('+fmtBytes(fcFile.size)+')';});
+      setStdButtons({process:async function(){
+        if(!checkFile(fcFile)) return;
+        setProg(40);
+        var buf=await fcFile.arrayBuffer();
+        var hashBuf=await crypto.subtle.digest('SHA-256',buf);
+        var hex=Array.from(new Uint8Array(hashBuf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
+        lastTextOutput=hex;setProg(100);
+        showRes('<div><b>SHA-256 Checksum:</b></div><div style="font-family:monospace;font-size:13px;margin-top:6px;">'+hex+'</div>');
+        setTimeout(function(){setProg(null);},300);
+      },copy:true});return;
+    }
+
+    // Standard Code/Text-in Developer Tools
+    var algHtml=id==='hash-gen'?'<label class="tbh-label">Algorithm</label><select class="tbh-select" id="hash-alg"><option value="SHA-256">SHA-256</option><option value="SHA-512">SHA-512</option><option value="SHA-384">SHA-384</option><option value="SHA-1">SHA-1</option></select>':'';
+    inArea.innerHTML=algHtml+'<label class="tbh-label">Input</label><textarea class="tbh-textarea" id="dev-in" placeholder="Paste your input here..."></textarea>';
+    setStdButtons({
+      process:async function(){
+        setErr('');
+        var v=document.getElementById('dev-in').value||'';
+        try{
+          var out='';
+          if(id==='json-format') out=JSON.stringify(JSON.parse(v),null,2);
+          else if(id==='json-minify') out=JSON.stringify(JSON.parse(v));
+          else if(id==='json-validate'){JSON.parse(v);out='Valid JSON!';showRes('<div class="tbh-alert tbh-alert-ok" style="margin:0;">✅ Valid JSON syntax!</div>');lastTextOutput=out;return;}
+          else if(id==='yaml-to-json'){
+            await TBH.loadScript('https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js');
+            out=JSON.stringify(window.jsyaml.load(v),null,2);
+          }else if(id==='base64-enc') out=btoa(unescape(encodeURIComponent(v)));
+          else if(id==='base64-dec') out=decodeURIComponent(escape(atob(v.trim())));
+          else if(id==='url-enc') out=encodeURIComponent(v);
+          else if(id==='url-dec') out=decodeURIComponent(v);
+          else if(id==='html-enc') out=TBH.esc(v);
+          else if(id==='html-dec'){var d=document.createElement('textarea');d.innerHTML=v;out=d.value;}
+          else if(id==='jwt-dec'){
+            var pts=v.trim().split('.');if(pts.length<2) throw new Error('Invalid JWT');
+            var dec=function(s){return JSON.stringify(JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))))),null,2);};
+            out='// HEADER\n'+dec(pts[0])+'\n\n// PAYLOAD\n'+dec(pts[1]);
+          }else if(id==='hash-gen'){
+            var alg=document.getElementById('hash-alg').value;
+            var hb=await crypto.subtle.digest(alg,new TextEncoder().encode(v));
+            out=Array.from(new Uint8Array(hb)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
+          }else if(id==='css-minify') out=v.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\s+/g,' ').replace(/\s*([{}:;,])\s*/g,'$1').trim();
+          else if(id==='css-format') out=v.replace(/\s*\{\s*/g,' {\n  ').replace(/;\s*/g,';\n  ').replace(/\s*\}\s*/g,'\n}\n').replace(/  \n}/g,'}').trim();
+          else if(id==='sql-format') out=v.replace(/\s+/g,' ').replace(/\b(SELECT|FROM|WHERE|JOIN|LEFT JOIN|INNER JOIN|GROUP BY|ORDER BY|HAVING|LIMIT|INSERT INTO|VALUES|UPDATE|SET|DELETE)\b/gi,'\n$1').trim();
+          else if(id==='xml-format'||id==='html-format'){
+            var pad=0;
+            out=v.replace(/>\s*</g,'><').replace(/(<[^>]+>)/g,'\n$1\n').split('\n').filter(Boolean).map(function(line){
+              var indent=0;
+              if(/^<\/\w/.test(line)) pad=Math.max(0,pad-1);
+              else if(/^<\w[^>]*[^\/]>$/.test(line) && !/^<(img|br|hr|input|meta|link)\b/i.test(line)) indent=1;
+              var res='  '.repeat(pad)+line.trim();
+              pad+=indent;return res;
+            }).join('\n');
+          }
+          lastTextOutput=out;lastFilename=id+'.txt';
+          showRes('<label class="tbh-label">Output</label><textarea class="tbh-textarea" readonly>'+TBH.esc(out)+'</textarea>');
+        }catch(ex){
+          setErr('Unable to process input. Please check the syntax and try again.');
+        }
+      },
+      copy:true,download:true,onReset:function(){document.getElementById('dev-in').value='';}
+    });
+    return;
+  }
+
+  // =========================================================================
+  // 5. QR & BARCODE TOOLS (Lazy-loaded qrcodejs & JsBarcode)
+  // =========================================================================
+  if(id.indexOf('qr-')===0 || id==='barcode-gen'){
+    if(id==='barcode-gen'){
+      inArea.innerHTML='<label class="tbh-label">Barcode Value *</label><input class="tbh-input" id="bc-val" value="TOOLBOX2026" /><label class="tbh-label">Format</label><select class="tbh-select" id="bc-fmt"><option value="CODE128">CODE128</option><option value="CODE39">CODE39</option><option value="EAN13">EAN13 (12-13 digits)</option><option value="UPC">UPC (11-12 digits)</option></select>';
+      setStdButtons({process:async function(){
+        setErr('');
+        try{
+          await TBH.loadScript('https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js');
+          showRes('<div style="text-align:center;background:#fff;padding:16px;border-radius:12px;"><svg id="bc-svg"></svg></div>');
+          window.JsBarcode('#bc-svg',document.getElementById('bc-val').value,{format:document.getElementById('bc-fmt').value,displayValue:true,background:'#ffffff',lineColor:'#0F172A'});
+          var svgStr=new XMLSerializer().serializeToString(document.getElementById('bc-svg'));
+          lastBlobOutput=new Blob([svgStr],{type:'image/svg+xml'});lastFilename='barcode.svg';
+        }catch(ex){setErr('Invalid value for the selected barcode format.');}
+      },download:true});
+      return;
+    }
+
+    var fHtml='';
+    if(id==='qr-wifi') fHtml='<label class="tbh-label">WiFi Name (SSID) *</label><input class="tbh-input" id="q1" placeholder="MyWiFi" /><label class="tbh-label">Password</label><input class="tbh-input" id="q2" placeholder="Password" /><label class="tbh-label">Security</label><select class="tbh-select" id="q3"><option value="WPA">WPA/WPA2</option><option value="WEP">WEP</option><option value="nopass">Open</option></select>';
+    else if(id==='qr-upi') fHtml='<label class="tbh-label">UPI ID (VPA) *</label><input class="tbh-input" id="q1" placeholder="name@upi" /><label class="tbh-label">Payee Name *</label><input class="tbh-input" id="q2" placeholder="Merchant / Name" /><label class="tbh-label">Amount (₹, Optional)</label><input class="tbh-input" type="number" id="q3" placeholder="e.g. 500" /><label class="tbh-label">Note (Optional)</label><input class="tbh-input" id="q4" placeholder="Payment note" />';
+    else if(id==='qr-contact') fHtml='<label class="tbh-label">Full Name *</label><input class="tbh-input" id="q1" /><label class="tbh-label">Phone Number *</label><input class="tbh-input" id="q2" /><label class="tbh-label">Email (Optional)</label><input class="tbh-input" id="q3" />';
+    else if(id==='qr-email') fHtml='<label class="tbh-label">Email Address *</label><input class="tbh-input" id="q1" /><label class="tbh-label">Subject</label><input class="tbh-input" id="q2" /><label class="tbh-label">Message</label><textarea class="tbh-textarea" style="min-height:80px;" id="q3"></textarea>';
+    else if(id==='qr-sms') fHtml='<label class="tbh-label">Phone Number *</label><input class="tbh-input" id="q1" /><label class="tbh-label">SMS Message</label><textarea class="tbh-textarea" style="min-height:80px;" id="q2"></textarea>';
+    else fHtml='<label class="tbh-label">'+(id==='qr-url'?'Website URL *':'Text or URL *')+'</label><textarea class="tbh-textarea" style="min-height:90px;" id="q1" placeholder="'+(id==='qr-url'?'https://example.com':'Enter text or link...')+'"></textarea>';
+    inArea.innerHTML=fHtml;
+
+    setStdButtons({
+      process:async function(){
+        setErr('');
+        var payload='';
+        var v1=(document.getElementById('q1')&&document.getElementById('q1').value||'').trim();
+        var v2=(document.getElementById('q2')&&document.getElementById('q2').value||'').trim();
+        var v3=(document.getElementById('q3')&&document.getElementById('q3').value||'').trim();
+        var v4=(document.getElementById('q4')&&document.getElementById('q4').value||'').trim();
+        if(!v1){setErr('Please fill in the required field.');return;}
+        if(id==='qr-wifi') payload='WIFI:T:'+v3+';S:'+v1+';P:'+v2+';;';
+        else if(id==='qr-upi') payload='upi://pay?pa='+encodeURIComponent(v1)+'&pn='+encodeURIComponent(v2||'Payee')+(v3?'&am='+encodeURIComponent(v3):'')+'&cu=INR'+(v4?'&tn='+encodeURIComponent(v4):'');
+        else if(id==='qr-contact') payload='BEGIN:VCARD\nVERSION:3.0\nFN:'+v1+'\nTEL:'+v2+(v3?'\nEMAIL:'+v3:'')+'\nEND:VCARD';
+        else if(id==='qr-email') payload='mailto:'+v1+'?subject='+encodeURIComponent(v2)+'&body='+encodeURIComponent(v3);
+        else if(id==='qr-sms') payload='SMSTO:'+v1+':'+v2;
+        else payload=v1;
+
+        try{
+          await TBH.loadScript('https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js');
+          showRes('<div style="text-align:center;"><div id="qr-box" style="display:inline-block;padding:14px;background:#fff;border-radius:14px;"></div><div style="font-size:12px;color:var(--muted);margin-top:8px;">Scan with any camera or QR app</div></div>');
+          new window.QRCode(document.getElementById('qr-box'),{text:payload,width:220,height:220,correctLevel:window.QRCode.CorrectLevel.M});
+          setTimeout(function(){
+            var cv=document.querySelector('#qr-box canvas');
+            if(cv) cv.toBlob(function(b){lastBlobOutput=b;lastFilename=id+'.png';});
+          },120);
+          lastTextOutput=payload;
+        }catch(ex){setErr('Unable to generate QR code. Please try again.');}
+      },
+      copy:true,download:true
+    });
+    return;
+  }
+
+  // =========================================================================
+  // 6. CALCULATORS, FINANCE, DATE & PRODUCTIVITY (18 Tools)
+  // =========================================================================
+  if(id==='calc-basic'||id==='calc-sci'){
+    var sci=id==='calc-sci';
+    var keys=sci
+      ?['sin(','cos(','tan(','sqrt(','log(','^','(',')','7','8','9','/','4','5','6','*','1','2','3','-','0','.','C','+']
+      :['7','8','9','/','4','5','6','*','1','2','3','-','0','.','C','+'];
+    inArea.innerHTML='<div class="calc-disp" id="c-disp">0</div><div class="calc-grid">'+keys.map(function(k){return '<button type="button" class="calc-btn'+('/+-*^'.indexOf(k)>-1?' op':'')+'" data-k="'+k+'">'+k+'</button>';}).join('')+'<button type="button" class="calc-btn eq" style="grid-column:span 4;" id="c-eq">=</button></div>';
+    var expr='';
+    inArea.querySelectorAll('[data-k]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var k=this.getAttribute('data-k');
+        if(k==='C') expr='';
+        else expr+=k;
+        document.getElementById('c-disp').textContent=expr||'0';
+      });
+    });
+    document.getElementById('c-eq').addEventListener('click',function(){
+      try{
+        var safe=expr.replace(/\^/g,'**').replace(/sin\(/g,'Math.sin(').replace(/cos\(/g,'Math.cos(').replace(/tan\(/g,'Math.tan(').replace(/sqrt\(/g,'Math.sqrt(').replace(/log\(/g,'Math.log10(');
+        if(/[^0-9+\-*/().,\sMathsincoqrtlg*]/.test(safe)) throw 1;
+        var res=Function('"use strict";return ('+safe+')')();
+        expr=String(Number.isFinite(res)?+res.toFixed(8):'Error');
+        document.getElementById('c-disp').textContent=expr;
+        lastTextOutput=expr;
+      }catch(e){document.getElementById('c-disp').textContent='Error';expr='';}
+    });
+    setStdButtons({copy:true,onReset:function(){expr='';document.getElementById('c-disp').textContent='0';}});
+    return;
+  }
+
+  if(id==='prod-pomo'){
+    inArea.innerHTML='<div style="text-align:center;padding:18px 0;"><div id="pm-time" style="font-size:48px;font-weight:900;font-family:monospace;color:var(--primary);">25:00</div><div style="display:flex;justify-content:center;gap:8px;margin-top:12px;"><button type="button" id="pm-start" class="tbh-btn tbh-btn-sm">Start</button><button type="button" id="pm-pause" class="tbh-btn tbh-btn-outline tbh-btn-sm">Pause</button><button type="button" id="pm-25" class="tbh-btn tbh-btn-outline tbh-btn-sm">25m Focus</button><button type="button" id="pm-5" class="tbh-btn tbh-btn-outline tbh-btn-sm">5m Break</button></div></div>';
+    var sec=1500, tid=null;
+    function drawPm(){document.getElementById('pm-time').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');}
+    document.getElementById('pm-start').onclick=function(){if(tid)return;tid=setInterval(function(){if(sec>0){sec--;drawPm();}else{clearInterval(tid);tid=null;TBH.toast('Session Complete!');}},1000);};
+    document.getElementById('pm-pause').onclick=function(){clearInterval(tid);tid=null;};
+    document.getElementById('pm-25').onclick=function(){clearInterval(tid);tid=null;sec=1500;drawPm();};
+    document.getElementById('pm-5').onclick=function(){clearInterval(tid);tid=null;sec=300;drawPm();};
+    return;
+  }
+
+  if(id.indexOf('calc-')===0 || id==='edu-gpa'){
+    var fields='';
+    if(id==='calc-emi'||id==='calc-loan') fields='<label class="tbh-label">Loan Amount (₹)</label><input class="tbh-input" type="number" id="f1" value="100000" /><label class="tbh-label">Annual Interest Rate (%)</label><input class="tbh-input" type="number" step="0.1" id="f2" value="10.5" /><label class="tbh-label">Tenure (Months)</label><input class="tbh-input" type="number" id="f3" value="12" />';
+    else if(id==='calc-gst') fields='<label class="tbh-label">Amount (₹)</label><input class="tbh-input" type="number" id="f1" value="1000" /><label class="tbh-label">GST Rate (%)</label><select class="tbh-select" id="f2"><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option></select><label class="tbh-label">Calculation Type</label><select class="tbh-select" id="f3"><option value="excl">Add GST (Exclusive)</option><option value="incl">Remove GST (Inclusive)</option></select>';
+    else if(id==='calc-pct') fields='<label class="tbh-label">Percentage (%)</label><input class="tbh-input" type="number" id="f1" value="15" /><label class="tbh-label">Of Number</label><input class="tbh-input" type="number" id="f2" value="500" />';
+    else if(id==='calc-interest') fields='<label class="tbh-label">Principal (₹)</label><input class="tbh-input" type="number" id="f1" value="10000" /><label class="tbh-label">Annual Rate (%)</label><input class="tbh-input" type="number" step="0.1" id="f2" value="8" /><label class="tbh-label">Time (Years)</label><input class="tbh-input" type="number" step="0.5" id="f3" value="2" />';
+    else if(id==='calc-discount') fields='<label class="tbh-label">Original Price (₹)</label><input class="tbh-input" type="number" id="f1" value="2000" /><label class="tbh-label">Discount (%)</label><input class="tbh-input" type="number" id="f2" value="20" />';
+    else if(id==='calc-pl') fields='<label class="tbh-label">Cost Price (₹)</label><input class="tbh-input" type="number" id="f1" value="1000" /><label class="tbh-label">Selling Price (₹)</label><input class="tbh-input" type="number" id="f2" value="1250" />';
+    else if(id==='calc-age') fields='<label class="tbh-label">Date of Birth</label><input class="tbh-input" type="date" id="f1" value="1998-01-01" />';
+    else if(id==='calc-datediff') fields='<label class="tbh-label">Start Date</label><input class="tbh-input" type="date" id="f1" value="2026-01-01" /><label class="tbh-label">End Date</label><input class="tbh-input" type="date" id="f2" value="2026-12-31" />';
+    else if(id==='calc-bmi') fields='<label class="tbh-label">Weight (kg)</label><input class="tbh-input" type="number" id="f1" value="68" /><label class="tbh-label">Height (cm)</label><input class="tbh-input" type="number" id="f2" value="170" />';
+    else if(id==='calc-bmr') fields='<label class="tbh-label">Gender</label><select class="tbh-select" id="f4"><option value="m">Male</option><option value="f">Female</option></select><label class="tbh-label">Weight (kg)</label><input class="tbh-input" type="number" id="f1" value="68" /><label class="tbh-label">Height (cm)</label><input class="tbh-input" type="number" id="f2" value="170" /><label class="tbh-label">Age (Years)</label><input class="tbh-input" type="number" id="f3" value="28" />';
+    else if(id==='calc-sip'||id==='calc-rd') fields='<label class="tbh-label">Monthly Investment (₹)</label><input class="tbh-input" type="number" id="f1" value="5000" /><label class="tbh-label">Expected Annual Return (%)</label><input class="tbh-input" type="number" step="0.1" id="f2" value="12" /><label class="tbh-label">Duration (Years)</label><input class="tbh-input" type="number" id="f3" value="5" />';
+    else if(id==='calc-fd') fields='<label class="tbh-label">Deposit Amount (₹)</label><input class="tbh-input" type="number" id="f1" value="50000" /><label class="tbh-label">Interest Rate (% p.a.)</label><input class="tbh-input" type="number" step="0.1" id="f2" value="7" /><label class="tbh-label">Duration (Years)</label><input class="tbh-input" type="number" id="f3" value="3" />';
+    else if(id==='edu-gpa') fields='<label class="tbh-label">Marks Obtained</label><input class="tbh-input" type="number" id="f1" value="425" /><label class="tbh-label">Total Maximum Marks</label><input class="tbh-input" type="number" id="f2" value="500" />';
+    inArea.innerHTML=fields;
+
+    function runCalc(){
+      setErr('');
+      var n1=parseFloat(document.getElementById('f1').value)||0;
+      var n2=document.getElementById('f2')?parseFloat(document.getElementById('f2').value)||0:0;
+      var n3=document.getElementById('f3')?parseFloat(document.getElementById('f3').value)||0:0;
+      var cards=[];
+      if(id==='calc-emi'||id==='calc-loan'){
+        var r=n2/12/100, emi=r?n1*r*Math.pow(1+r,n3)/(Math.pow(1+r,n3)-1):n1/(n3||1);
+        var tot=emi*n3, intr=tot-n1;
+        cards=[['Monthly EMI','₹'+Math.round(emi).toLocaleString('en-IN')],['Total Interest','₹'+Math.round(intr).toLocaleString('en-IN')],['Total Payable','₹'+Math.round(tot).toLocaleString('en-IN')],['Principal','₹'+Math.round(n1).toLocaleString('en-IN')]];
+      }else if(id==='calc-gst'){
+        var mode=document.getElementById('f3').value;
+        var base=mode==='excl'?n1:n1/(1+n2/100);
+        var gst=mode==='excl'?n1*(n2/100):n1-base;
+        var net=base+gst;
+        cards=[['Base Amount','₹'+base.toFixed(2)],['Total GST ('+n2+'%)','₹'+gst.toFixed(2)],['CGST / SGST','₹'+(gst/2).toFixed(2)+' each'],['Final Total','₹'+net.toFixed(2)]];
+      }else if(id==='calc-pct'){
+        cards=[[n1+'% of '+n2,((n1/100)*n2).toFixed(2)],[n1+' is % of '+n2,(n2?(n1/n2*100).toFixed(2):'0')+'%']];
+      }else if(id==='calc-interest'){
+        var si=(n1*n2*n3)/100, ci=n1*Math.pow(1+n2/100,n3)-n1;
+        cards=[['Simple Interest','₹'+si.toFixed(2)],['SI Total','₹'+(n1+si).toFixed(2)],['Compound Interest','₹'+ci.toFixed(2)],['CI Total','₹'+(n1+ci).toFixed(2)]];
+      }else if(id==='calc-discount'){
+        var sav=n1*(n2/100), fin=n1-sav;
+        cards=[['Final Price','₹'+fin.toFixed(2)],['You Save','₹'+sav.toFixed(2)]];
+      }else if(id==='calc-pl'){
+        var diff=n2-n1, pct=n1?(diff/n1*100):0;
+        cards=[[diff>=0?'Profit':'Loss','₹'+Math.abs(diff).toFixed(2)],['Percentage',Math.abs(pct).toFixed(2)+'%']];
+      }else if(id==='calc-age'){
+        var dob=new Date(document.getElementById('f1').value), now=new Date();
+        if(isNaN(dob)){setErr('Please select a valid date.');return;}
+        var y=now.getFullYear()-dob.getFullYear(), m=now.getMonth()-dob.getMonth(), d=now.getDate()-dob.getDate();
+        if(d<0){m--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate();}
+        if(m<0){y--;m+=12;}
+        cards=[['Years',String(y)],['Months',String(m)],['Days',String(d)],['Total Days',Math.floor((now-dob)/86400000).toLocaleString()]];
+      }else if(id==='calc-datediff'){
+        var d1=new Date(document.getElementById('f1').value), d2=new Date(document.getElementById('f2').value);
+        var days=Math.round(Math.abs(d2-d1)/86400000);
+        cards=[['Days',days.toLocaleString()],['Weeks',(days/7).toFixed(1)],['Months',(days/30.44).toFixed(1)],['Years',(days/365.25).toFixed(2)]];
+      }else if(id==='calc-bmi'){
+        var hm=n2/100, bmi=hm?n1/(hm*hm):0;
+        var cat=bmi<18.5?'Underweight':(bmi<25?'Normal':(bmi<30?'Overweight':'Obese'));
+        cards=[['BMI Score',bmi.toFixed(1)],['Category',cat]];
+      }else if(id==='calc-bmr'){
+        var g=document.getElementById('f4').value;
+        var bmr=10*n1+6.25*n2-5*n3+(g==='m'?5:-161);
+        cards=[['BMR (kcal/day)',Math.round(bmr)+' kcal'],['Sedentary Needs',Math.round(bmr*1.2)+' kcal']];
+      }else if(id==='calc-sip'||id==='calc-rd'){
+        var i=n2/12/100, m=n3*12;
+        var fv=i?n1*((Math.pow(1+i,m)-1)/i)*(1+i):n1*m;
+        var inv=n1*m;
+        cards=[['Invested','₹'+Math.round(inv).toLocaleString('en-IN')],['Est. Returns','₹'+Math.round(fv-inv).toLocaleString('en-IN')],['Maturity Value','₹'+Math.round(fv).toLocaleString('en-IN')]];
+      }else if(id==='calc-fd'){
+        var mat=n1*Math.pow(1+(n2/100)/4,4*n3);
+        cards=[['Deposit','₹'+Math.round(n1).toLocaleString('en-IN')],['Interest Earned','₹'+Math.round(mat-n1).toLocaleString('en-IN')],['Maturity Value','₹'+Math.round(mat).toLocaleString('en-IN')]];
+      }else if(id==='edu-gpa'){
+        var p=n2?(n1/n2*100):0;
+        cards=[['Percentage',p.toFixed(2)+'%'],['CGPA (÷9.5)',(p/9.5).toFixed(2)]];
+      }
+      lastTextOutput=cards.map(function(c){return c[0]+': '+c[1];}).join('\n');
+      showRes('<div class="tbh-stat-grid">'+cards.map(function(c){return '<div class="tbh-stat-box"><div class="tbh-stat-val">'+TBH.esc(c[1])+'</div><div class="tbh-stat-lbl">'+TBH.esc(c[0])+'</div></div>';}).join('')+'</div>');
+    }
+    setStdButtons({process:runCalc,copy:true});runCalc();return;
+  }
+
+  // =========================================================================
+  // 7. UNIT CONVERTERS (All 11 Converters)
+  // =========================================================================
+  var CONV_UNITS={
+    'conv-length':{m:1,km:1000,cm:0.01,mm:0.001,mi:1609.344,yd:0.9144,ft:0.3048,in:0.0254},
+    'conv-weight':{kg:1,g:0.001,mg:0.000001,lb:0.45359237,oz:0.0283495,ton:1000},
+    'conv-area':{sqm:1,sqkm:1e6,sqft:0.092903,acre:4046.856,hectare:10000},
+    'conv-volume':{L:1,mL:0.001,gal:3.78541,cup:0.236588,cbm:1000},
+    'conv-speed':{kmh:1,mph:1.60934,ms:3.6,knot:1.852},
+    'conv-time':{sec:1,min:60,hr:3600,day:86400,week:604800},
+    'conv-data':{B:1,KB:1024,MB:1048576,GB:1073741824,TB:1099511627776},
+    'conv-pressure':{Pa:1,kPa:1000,bar:100000,psi:6894.76,atm:101325},
+    'conv-energy':{J:1,kJ:1000,cal:4.184,kcal:4184,Wh:3600,kWh:3600000},
+    'conv-power':{W:1,kW:1000,MW:1e6,HP:745.7}
+  };
+  if(id==='conv-temp' || CONV_UNITS[id]){
+    var uKeys=id==='conv-temp'?['Celsius','Fahrenheit','Kelvin']:Object.keys(CONV_UNITS[id]);
+    var opts=uKeys.map(function(u){return '<option value="'+u+'">'+u+'</option>';}).join('');
+    inArea.innerHTML='<label class="tbh-label">Value</label><input class="tbh-input" type="number" step="any" id="cv-val" value="1" /><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"><div><label class="tbh-label">From</label><select class="tbh-select" id="cv-from">'+opts+'</select></div><div><label class="tbh-label">To</label><select class="tbh-select" id="cv-to">'+opts+'</select></div></div>';
+    if(uKeys.length>1) document.getElementById('cv-to').value=uKeys[1];
+    function runConv(){
+      var v=parseFloat(document.getElementById('cv-val').value);
+      if(isNaN(v)){setErr('Please enter a valid number.');return;}
+      var f=document.getElementById('cv-from').value, t=document.getElementById('cv-to').value, out=0;
+      if(id==='conv-temp'){
+        var c=f==='Celsius'?v:(f==='Fahrenheit'?(v-32)*5/9:v-273.15);
+        out=t==='Celsius'?c:(t==='Fahrenheit'?c*9/5+32:c+273.15);
+      }else{
+        var map=CONV_UNITS[id];
+        out=(v*map[f])/map[t];
+      }
+      var resStr=+out.toFixed(6)+' '+t;
+      lastTextOutput=v+' '+f+' = '+resStr;
+      showRes('<div style="font-size:22px;font-weight:900;color:var(--primary);">'+TBH.esc(resStr)+'</div><div style="font-size:12px;color:var(--muted);margin-top:4px;">'+TBH.esc(lastTextOutput)+'</div>');
+    }
+    setStdButtons({process:runConv,copy:true});runConv();return;
+  }
+});
+</script>
+</main>
+<footer class="tbh-footer">
+  <div style="font-weight:900;font-size:15px;color:var(--text);">TOOLBOX HUB</div>
+  <div style="font-size:12px;margin-top:2px;">"Powerful Tools. Simple. Fast."</div>
+  <div class="tbh-footer-links">
+    <a href="index.html">Home</a>
+    <a href="tools.html">All Tools</a>
+    <a href="tools.html#categories">Categories</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div style="font-size:11.5px;">&copy; 2026 TOOLBOX HUB &bull; Open Source (MIT)</div>
+</footer>
+
+<nav class="tbh-bnav" aria-label="Mobile Navigation">
+  <a href="index.html" class="tbh-bnav-item" data-nav="index"><span class="tbh-bnav-ico"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span><span>Home</span></a>
+  <a href="tools.html" class="tbh-bnav-item" data-nav="tools"><span class="tbh-bnav-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span>Tools</span></a>
+  <a href="favorites.html" class="tbh-bnav-item" data-nav="favorites"><span class="tbh-bnav-ico"><svg viewBox="0 0 24 24"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg></span><span>Favorites</span></a>
+  <a href="history.html" class="tbh-bnav-item" data-nav="history"><span class="tbh-bnav-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><span>History</span></a>
+</nav>
+<div id="tbh-toast" class="tbh-toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var TOOLS = [{"id": "pdf-merge", "name": "PDF Merge", "slug": "pdf-merge", "category": "PDF Tools", "icon": "📑", "description": "Combine multiple PDF files into a single document locally.", "keywords": "pdf merge combine join", "featured": true, "popular": true, "status": "ready"}, {"id": "pdf-split", "name": "PDF Split", "slug": "pdf-split", "category": "PDF Tools", "icon": "✂️", "description": "Split a PDF into individual pages or custom page ranges.", "keywords": "pdf split separate pages", "featured": false, "popular": true, "status": "ready"}, {"id": "pdf-compress", "name": "PDF Compress", "slug": "pdf-compress", "category": "PDF Tools", "icon": "🗜️", "description": "Optimize PDF structure to reduce file size in your browser.", "keywords": "pdf compress shrink optimize size", "featured": true, "popular": true, "status": "ready"}, {"id": "pdf-to-jpg", "name": "PDF to JPG", "slug": "pdf-to-jpg", "category": "PDF Tools", "icon": "🖼️", "description": "Render PDF pages into high-resolution JPG images.", "keywords": "pdf to jpg image convert render", "featured": true, "popular": true, "status": "ready"}, {"id": "jpg-to-pdf", "name": "JPG to PDF", "slug": "jpg-to-pdf", "category": "PDF Tools", "icon": "📄", "description": "Convert one or more JPG/PNG images into a clean PDF.", "keywords": "jpg png image to pdf convert", "featured": false, "popular": true, "status": "ready"}, {"id": "pdf-extract", "name": "PDF Page Extractor", "slug": "pdf-extract", "category": "PDF Tools", "icon": "📤", "description": "Extract specific pages (e.g. 1,3-5) into a new PDF.", "keywords": "pdf extract pages subset", "featured": false, "popular": false, "status": "ready"}, {"id": "pdf-delete", "name": "PDF Page Delete", "slug": "pdf-delete", "category": "PDF Tools", "icon": "🗑️", "description": "Remove unwanted pages from any PDF document.", "keywords": "pdf delete remove pages", "featured": false, "popular": false, "status": "ready"}, {"id": "pdf-rotate", "name": "PDF Rotate", "slug": "pdf-rotate", "category": "PDF Tools", "icon": "🔄", "description": "Rotate all or selected PDF pages by 90°, 180°, or 270°.", "keywords": "pdf rotate orientation turn", "featured": false, "popular": false, "status": "ready"}, {"id": "pdf-reorder", "name": "PDF Reorder", "slug": "pdf-reorder", "category": "PDF Tools", "icon": "🔀", "description": "Rearrange PDF page order using a custom page sequence.", "keywords": "pdf reorder arrange sort pages", "featured": false, "popular": false, "status": "ready"}, {"id": "pdf-metadata", "name": "PDF Metadata Viewer", "slug": "pdf-metadata", "category": "PDF Tools", "icon": "ℹ️", "description": "Inspect title, author, creator, page count and dates of a PDF.", "keywords": "pdf metadata info properties", "featured": false, "popular": false, "status": "ready"}, {"id": "img-compress", "name": "Image Compressor", "slug": "img-compress", "category": "Image Tools", "icon": "📦", "description": "Reduce JPG/WEBP image size with adjustable quality slider.", "keywords": "image compress shrink photo size", "featured": true, "popular": true, "status": "ready"}, {"id": "img-resize", "name": "Image Resizer", "slug": "img-resize", "category": "Image Tools", "icon": "📐", "description": "Resize images to exact pixel dimensions with aspect lock.", "keywords": "image resize scale dimensions width height", "featured": true, "popular": true, "status": "ready"}, {"id": "img-crop", "name": "Image Cropper", "slug": "img-crop", "category": "Image Tools", "icon": "✂️", "description": "Crop images by custom coordinates or preset aspect ratios.", "keywords": "image crop cut trim photo", "featured": false, "popular": false, "status": "ready"}, {"id": "jpg-to-png", "name": "JPG to PNG", "slug": "jpg-to-png", "category": "Image Tools", "icon": "🔁", "description": "Convert JPEG photos into lossless PNG images instantly.", "keywords": "jpg jpeg to png convert", "featured": false, "popular": true, "status": "ready"}, {"id": "png-to-jpg", "name": "PNG to JPG", "slug": "png-to-jpg", "category": "Image Tools", "icon": "🔁", "description": "Convert PNG images to lightweight JPG with white background.", "keywords": "png to jpg jpeg convert", "featured": false, "popular": false, "status": "ready"}, {"id": "webp-conv", "name": "WEBP Converter", "slug": "webp-conv", "category": "Image Tools", "icon": "⚡", "description": "Convert images to or from modern WEBP format.", "keywords": "webp convert jpg png image", "featured": false, "popular": false, "status": "ready"}, {"id": "img-to-pdf", "name": "Image to PDF", "slug": "img-to-pdf", "category": "Image Tools", "icon": "📑", "description": "Combine multiple photos into a printable PDF file.", "keywords": "image photo to pdf", "featured": false, "popular": false, "status": "ready"}, {"id": "img-meta", "name": "Image Metadata Viewer", "slug": "img-meta", "category": "Image Tools", "icon": "🔍", "description": "View file size, MIME type, resolution, megapixels and ratio.", "keywords": "image metadata exif info", "featured": false, "popular": false, "status": "ready"}, {"id": "img-dim", "name": "Image Dimension Checker", "slug": "img-dim", "category": "Image Tools", "icon": "📏", "description": "Instantly check width, height, aspect ratio and orientation.", "keywords": "image dimension width height pixels", "featured": false, "popular": false, "status": "ready"}, {"id": "base64-img", "name": "Base64 Image", "slug": "base64-img", "category": "Image Tools", "icon": "🧬", "description": "Convert any image to Base64 data URI or decode Base64 to image.", "keywords": "base64 image encode decode data uri", "featured": false, "popular": false, "status": "ready"}, {"id": "favicon-gen", "name": "Favicon Generator", "slug": "favicon-gen", "category": "Image Tools", "icon": "⭐", "description": "Generate 16x16, 32x32, 48x48 and 180x180 PNG favicons.", "keywords": "favicon icon generator website", "featured": false, "popular": false, "isNew": true, "status": "ready"}, {"id": "color-picker", "name": "Color Picker", "slug": "color-picker", "category": "Color Tools", "icon": "🎨", "description": "Pick colors from a palette or uploaded image in HEX, RGB & HSL.", "keywords": "color picker eyedropper hex rgb hsl", "featured": false, "popular": true, "status": "ready"}, {"id": "word-counter", "name": "Word Counter", "slug": "word-counter", "category": "Text Tools", "icon": "📝", "description": "Count words, characters, sentences, paragraphs and reading time.", "keywords": "word counter count text length", "featured": true, "popular": true, "status": "ready"}, {"id": "char-counter", "name": "Character Counter", "slug": "char-counter", "category": "Text Tools", "icon": "🔤", "description": "Count characters with/without spaces and check social limits.", "keywords": "character counter length sms twitter", "featured": false, "popular": false, "status": "ready"}, {"id": "text-upper", "name": "Uppercase Converter", "slug": "text-upper", "category": "Text Tools", "icon": "🔠", "description": "Convert all letters in your text to UPPERCASE.", "keywords": "uppercase caps text case", "featured": false, "popular": false, "status": "ready"}, {"id": "text-lower", "name": "Lowercase Converter", "slug": "text-lower", "category": "Text Tools", "icon": "🔡", "description": "Convert all letters in your text to lowercase.", "keywords": "lowercase small letters text case", "featured": false, "popular": false, "status": "ready"}, {"id": "text-title", "name": "Title Case Converter", "slug": "text-title", "category": "Text Tools", "icon": "🏷️", "description": "Capitalize the first letter of every word cleanly.", "keywords": "title case capitalize headline", "featured": false, "popular": false, "status": "ready"}, {"id": "remove-dupes", "name": "Remove Duplicate Lines", "slug": "remove-dupes", "category": "Text Tools", "icon": "🧹", "description": "Deduplicate lists while preserving original line order.", "keywords": "remove duplicate lines unique list", "featured": false, "popular": true, "status": "ready"}, {"id": "sort-lines", "name": "Sort Lines", "slug": "sort-lines", "category": "Text Tools", "icon": "↕️", "description": "Sort lines alphabetically (A–Z, Z–A), numerically, or reverse.", "keywords": "sort lines alphabetical order", "featured": false, "popular": false, "status": "ready"}, {"id": "remove-blanks", "name": "Remove Blank Lines", "slug": "remove-blanks", "category": "Text Tools", "icon": "🧽", "description": "Strip empty and whitespace-only lines from text.", "keywords": "remove blank empty lines", "featured": false, "popular": false, "status": "ready"}, {"id": "find-replace", "name": "Find & Replace", "slug": "find-replace", "category": "Text Tools", "icon": "🔎", "description": "Search and replace text with optional regex and case toggle.", "keywords": "find replace substitute text", "featured": false, "popular": false, "status": "ready"}, {"id": "text-cleaner", "name": "Text Cleaner", "slug": "text-cleaner", "category": "Text Tools", "icon": "✨", "description": "Trim extra spaces, strip HTML tags, and normalize line breaks.", "keywords": "text cleaner format strip whitespace", "featured": false, "popular": false, "status": "ready"}, {"id": "url-extract", "name": "URL Extractor", "slug": "url-extract", "category": "Text Tools", "icon": "🔗", "description": "Extract all HTTP/HTTPS links from any block of text.", "keywords": "url link extractor scrape", "featured": false, "popular": false, "status": "ready"}, {"id": "email-extract", "name": "Email Extractor", "slug": "email-extract", "category": "Text Tools", "icon": "📧", "description": "Find and extract unique email addresses from text.", "keywords": "email extractor parse addresses", "featured": false, "popular": false, "status": "ready"}, {"id": "num-extract", "name": "Number Extractor", "slug": "num-extract", "category": "Text Tools", "icon": "🔢", "description": "Pull all integers and decimal numbers out of raw text.", "keywords": "number extractor digits parse", "featured": false, "popular": false, "status": "ready"}, {"id": "json-format", "name": "JSON Formatter", "slug": "json-format", "category": "Developer Tools", "icon": "{}", "description": "Beautify and indent JSON with syntax validation.", "keywords": "json formatter beautify pretty print", "featured": true, "popular": true, "status": "ready"}, {"id": "json-validate", "name": "JSON Validator", "slug": "json-validate", "category": "Developer Tools", "icon": "✅", "description": "Validate JSON syntax and pinpoint exact errors.", "keywords": "json validator lint check", "featured": false, "popular": false, "status": "ready"}, {"id": "json-minify", "name": "JSON Minifier", "slug": "json-minify", "category": "Developer Tools", "icon": "🗜️", "description": "Remove all whitespace to produce compact JSON.", "keywords": "json minify compress compact", "featured": false, "popular": false, "status": "ready"}, {"id": "xml-format", "name": "XML Formatter", "slug": "xml-format", "category": "Developer Tools", "icon": "📰", "description": "Format and indent XML documents for easy reading.", "keywords": "xml formatter beautify indent", "featured": false, "popular": false, "status": "ready"}, {"id": "yaml-to-json", "name": "YAML to JSON", "slug": "yaml-to-json", "category": "Developer Tools", "icon": "🔄", "description": "Convert YAML configuration into valid JSON.", "keywords": "yaml to json convert config", "featured": false, "popular": false, "isNew": true, "status": "ready"}, {"id": "base64-enc", "name": "Base64 Encoder", "slug": "base64-enc", "category": "Security & Encoding", "icon": "🔐", "description": "Encode UTF-8 text into Base64 strings safely.", "keywords": "base64 encode string", "featured": false, "popular": true, "status": "ready"}, {"id": "base64-dec", "name": "Base64 Decoder", "slug": "base64-dec", "category": "Security & Encoding", "icon": "🔓", "description": "Decode Base64 strings back into readable text.", "keywords": "base64 decode string", "featured": false, "popular": false, "status": "ready"}, {"id": "url-enc", "name": "URL Encoder", "slug": "url-enc", "category": "Security & Encoding", "icon": "🌐", "description": "Percent-encode URLs and query parameters.", "keywords": "url encode uri component", "featured": false, "popular": false, "status": "ready"}, {"id": "url-dec", "name": "URL Decoder", "slug": "url-dec", "category": "Security & Encoding", "icon": "🌐", "description": "Decode percent-encoded URLs back to plain text.", "keywords": "url decode uri", "featured": false, "popular": false, "status": "ready"}, {"id": "html-enc", "name": "HTML Encoder", "slug": "html-enc", "category": "Security & Encoding", "icon": "🛡️", "description": "Escape HTML special characters to prevent XSS.", "keywords": "html encode escape entities", "featured": false, "popular": false, "status": "ready"}, {"id": "html-dec", "name": "HTML Decoder", "slug": "html-dec", "category": "Security & Encoding", "icon": "📄", "description": "Decode HTML entities back to original characters.", "keywords": "html decode unescape entities", "featured": false, "popular": false, "status": "ready"}, {"id": "jwt-dec", "name": "JWT Decoder", "slug": "jwt-dec", "category": "Developer Tools", "icon": "🎫", "description": "Inspect JWT header and payload claims locally.", "keywords": "jwt decode token json web token", "featured": false, "popular": false, "status": "ready"}, {"id": "uuid-gen", "name": "UUID Generator", "slug": "uuid-gen", "category": "Generators", "icon": "🆔", "description": "Generate cryptographically secure UUID v4 identifiers.", "keywords": "uuid guid generator random v4", "featured": false, "popular": true, "status": "ready"}, {"id": "hash-gen", "name": "Hash Generator", "slug": "hash-gen", "category": "Security & Encoding", "icon": "#️⃣", "description": "Generate SHA-1, SHA-256, SHA-384 & SHA-512 hashes locally.", "keywords": "hash sha256 sha512 sha1 crypto", "featured": false, "popular": false, "status": "ready"}, {"id": "unix-ts", "name": "Unix Timestamp", "slug": "unix-ts", "category": "Date & Time", "icon": "⏱️", "description": "Convert Unix timestamps to human-readable dates and back.", "keywords": "unix timestamp epoch date converter", "featured": false, "popular": false, "status": "ready"}, {"id": "regex-test", "name": "Regex Tester", "slug": "regex-test", "category": "Developer Tools", "icon": "🧪", "description": "Test JavaScript regular expressions with live match highlights.", "keywords": "regex regexp tester pattern match", "featured": false, "popular": false, "status": "ready"}, {"id": "html-format", "name": "HTML Formatter", "slug": "html-format", "category": "Developer Tools", "icon": "🧩", "description": "Cleanly indent and format raw HTML markup.", "keywords": "html formatter beautify indent", "featured": false, "popular": false, "status": "ready"}, {"id": "css-format", "name": "CSS Formatter", "slug": "css-format", "category": "CSS Tools", "icon": "💅", "description": "Beautify minified CSS stylesheets with proper indentation.", "keywords": "css formatter beautify pretty", "featured": false, "popular": false, "status": "ready"}, {"id": "css-minify", "name": "CSS Minifier", "slug": "css-minify", "category": "CSS Tools", "icon": "⚡", "description": "Minify CSS by removing comments and extra whitespace.", "keywords": "css minify compress optimize", "featured": false, "popular": false, "status": "ready"}, {"id": "sql-format", "name": "SQL Formatter", "slug": "sql-format", "category": "Developer Tools", "icon": "🗄️", "description": "Format SQL queries with clean keywords and line breaks.", "keywords": "sql formatter beautify query", "featured": false, "popular": false, "status": "ready"}, {"id": "hex-rgb", "name": "HEX / RGB Converter", "slug": "hex-rgb", "category": "Color Tools", "icon": "🌈", "description": "Convert between HEX, RGB and HSL color formats.", "keywords": "hex rgb hsl color converter", "featured": false, "popular": false, "status": "ready"}, {"id": "qr-gen", "name": "QR Generator", "slug": "qr-gen", "category": "QR & Barcode", "icon": "📱", "description": "Generate downloadable QR codes for any link or text.", "keywords": "qr code generator create", "featured": true, "popular": true, "status": "ready"}, {"id": "qr-wifi", "name": "WiFi QR", "slug": "qr-wifi", "category": "QR & Barcode", "icon": "📶", "description": "Create a scannable QR code to connect guests to WiFi.", "keywords": "wifi qr code ssid password", "featured": false, "popular": true, "status": "ready"}, {"id": "qr-url", "name": "URL QR", "slug": "qr-url", "category": "QR & Barcode", "icon": "🔗", "description": "Generate a QR code that opens any website URL.", "keywords": "url website qr code", "featured": false, "popular": false, "status": "ready"}, {"id": "qr-text", "name": "Text QR", "slug": "qr-text", "category": "QR & Barcode", "icon": "💬", "description": "Encode plain text notes into a scannable QR code.", "keywords": "text note qr code", "featured": false, "popular": false, "status": "ready"}, {"id": "qr-contact", "name": "Contact QR (vCard)", "slug": "qr-contact", "category": "QR & Barcode", "icon": "👤", "description": "Create a vCard QR code to save contact info in one scan.", "keywords": "contact vcard qr code phone", "featured": false, "popular": false, "status": "ready"}, {"id": "qr-email", "name": "Email QR", "slug": "qr-email", "category": "QR & Barcode", "icon": "✉️", "description": "Generate a mailto QR code with pre-filled subject and body.", "keywords": "email mailto qr code", "featured": false, "popular": false, "status": "ready"}, {"id": "qr-sms", "name": "SMS QR", "slug": "qr-sms", "category": "QR & Barcode", "icon": "📩", "description": "Create a QR code that opens a pre-filled SMS message.", "keywords": "sms message qr code", "featured": false, "popular": false, "status": "ready"}, {"id": "qr-upi", "name": "UPI QR Generator", "slug": "qr-upi", "category": "QR & Barcode", "icon": "💳", "description": "Generate dynamic UPI payment QR codes (VPA, Name, Amount).", "keywords": "upi qr code payment india vpa", "featured": true, "popular": true, "isNew": true, "status": "ready"}, {"id": "barcode-gen", "name": "Barcode Generator", "slug": "barcode-gen", "category": "QR & Barcode", "icon": "📊", "description": "Generate CODE128, EAN13, UPC and CODE39 barcodes.", "keywords": "barcode generator code128 ean13", "featured": false, "popular": false, "status": "ready"}, {"id": "calc-basic", "name": "Basic Calculator", "slug": "calc-basic", "category": "Calculator Tools", "icon": "🧮", "description": "Clean, responsive arithmetic calculator for daily use.", "keywords": "basic calculator math add subtract", "featured": false, "popular": true, "status": "ready"}, {"id": "calc-sci", "name": "Scientific Calculator", "slug": "calc-sci", "category": "Calculator Tools", "icon": "🔬", "description": "Trigonometry, logs, powers, roots and constants.", "keywords": "scientific calculator sin cos log sqrt", "featured": false, "popular": false, "status": "ready"}, {"id": "calc-pct", "name": "Percentage Calculator", "slug": "calc-pct", "category": "Calculator Tools", "icon": "💯", "description": "Calculate X% of Y, percentage change, and ratios.", "keywords": "percentage calculator percent change", "featured": false, "popular": true, "status": "ready"}, {"id": "calc-gst", "name": "GST Calculator", "slug": "calc-gst", "category": "Finance Tools", "icon": "🧾", "description": "Calculate GST-inclusive and GST-exclusive amounts (5/12/18/28%).", "keywords": "gst tax calculator india cgst sgst", "featured": true, "popular": true, "status": "ready"}, {"id": "calc-emi", "name": "EMI Calculator", "slug": "calc-emi", "category": "Finance Tools", "icon": "🏦", "description": "Calculate monthly loan EMI, total interest and total payable.", "keywords": "emi loan calculator monthly installment", "featured": true, "popular": true, "status": "ready"}, {"id": "calc-loan", "name": "Loan Calculator", "slug": "calc-loan", "category": "Finance Tools", "icon": "💰", "description": "Estimate loan schedule, interest share and payoff summary.", "keywords": "loan calculator interest schedule", "featured": false, "popular": false, "status": "ready"}, {"id": "calc-interest", "name": "Interest Calculator", "slug": "calc-interest", "category": "Finance Tools", "icon": "📈", "description": "Compute both Simple Interest and Compound Interest.", "keywords": "simple compound interest calculator", "featured": false, "popular": false, "status": "ready"}, {"id": "calc-discount", "name": "Discount Calculator", "slug": "calc-discount", "category": "Calculator Tools", "icon": "🏷️", "description": "Find final sale price and total savings after discount.", "keywords": "discount sale price off calculator", "featured": false, "popular": false, "status": "ready"}, {"id": "calc-pl", "name": "Profit/Loss Calculator", "slug": "calc-pl", "category": "Finance Tools", "icon": "📊", "description": "Compute profit, loss, margin % and markup % instantly.", "keywords": "profit loss margin markup business", "featured": false, "popular": false, "status": "ready"}, {"id": "calc-age", "name": "Age Calculator", "slug": "calc-age", "category": "Date & Time", "icon": "🎂", "description": "Calculate exact age in years, months, days and next birthday.", "keywords": "age calculator dob birthday", "featured": false, "popular": true, "status": "ready"}, {"id": "calc-datediff", "name": "Date Difference", "slug": "calc-datediff", "category": "Date & Time", "icon": "📅", "description": "Find exact days, weeks, months and years between two dates.", "keywords": "date difference days between calendar", "featured": false, "popular": false, "status": "ready"}, {"id": "calc-bmi", "name": "BMI Calculator", "slug": "calc-bmi", "category": "Calculator Tools", "icon": "⚖️", "description": "Check Body Mass Index and healthy weight category.", "keywords": "bmi body mass index health weight", "featured": false, "popular": false, "status": "ready"}, {"id": "calc-bmr", "name": "BMR Calculator", "slug": "calc-bmr", "category": "Calculator Tools", "icon": "🔥", "description": "Estimate Basal Metabolic Rate and daily calorie needs.", "keywords": "bmr calories metabolism calculator", "featured": false, "popular": false, "status": "ready"}, {"id": "calc-sip", "name": "SIP Calculator", "slug": "calc-sip", "category": "Finance Tools", "icon": "🌱", "description": "Project mutual fund SIP wealth growth and returns.", "keywords": "sip mutual fund investment calculator", "featured": false, "popular": true, "isNew": true, "status": "ready"}, {"id": "calc-fd", "name": "FD Calculator", "slug": "calc-fd", "category": "Finance Tools", "icon": "🏛️", "description": "Calculate Fixed Deposit maturity value and interest earned.", "keywords": "fd fixed deposit maturity calculator", "featured": false, "popular": false, "status": "ready"}, {"id": "calc-rd", "name": "RD Calculator", "slug": "calc-rd", "category": "Finance Tools", "icon": "🪙", "description": "Calculate Recurring Deposit maturity amount and returns.", "keywords": "rd recurring deposit calculator", "featured": false, "popular": false, "status": "ready"}, {"id": "conv-length", "name": "Length Converter", "slug": "conv-length", "category": "Converters", "icon": "📏", "description": "Convert meters, km, miles, feet, inches, cm and mm.", "keywords": "length distance meter km feet inch mile", "featured": false, "popular": true, "status": "ready"}, {"id": "conv-weight", "name": "Weight Converter", "slug": "conv-weight", "category": "Converters", "icon": "⚖️", "description": "Convert kg, grams, pounds, ounces and metric tons.", "keywords": "weight mass kg gram lb ounce ton", "featured": false, "popular": false, "status": "ready"}, {"id": "conv-area", "name": "Area Converter", "slug": "conv-area", "category": "Converters", "icon": "🗺️", "description": "Convert sq m, sq ft, acres, hectares and sq km.", "keywords": "area sqft sqm acre hectare land", "featured": false, "popular": false, "status": "ready"}, {"id": "conv-volume", "name": "Volume Converter", "slug": "conv-volume", "category": "Converters", "icon": "🧪", "description": "Convert liters, ml, gallons, cups and cubic meters.", "keywords": "volume liter ml gallon cup", "featured": false, "popular": false, "status": "ready"}, {"id": "conv-temp", "name": "Temperature Converter", "slug": "conv-temp", "category": "Converters", "icon": "🌡️", "description": "Convert Celsius, Fahrenheit and Kelvin accurately.", "keywords": "temperature celsius fahrenheit kelvin", "featured": false, "popular": false, "status": "ready"}, {"id": "conv-speed", "name": "Speed Converter", "slug": "conv-speed", "category": "Converters", "icon": "🏎️", "description": "Convert km/h, mph, m/s and knots.", "keywords": "speed kmh mph ms knots", "featured": false, "popular": false, "status": "ready"}, {"id": "conv-time", "name": "Time Converter", "slug": "conv-time", "category": "Converters", "icon": "⏳", "description": "Convert seconds, minutes, hours, days and weeks.", "keywords": "time seconds minutes hours days", "featured": false, "popular": false, "status": "ready"}, {"id": "conv-data", "name": "Data Storage Converter", "slug": "conv-data", "category": "Converters", "icon": "💾", "description": "Convert Bytes, KB, MB, GB, TB and PB.", "keywords": "data storage bytes kb mb gb tb", "featured": false, "popular": false, "status": "ready"}, {"id": "conv-pressure", "name": "Pressure Converter", "slug": "conv-pressure", "category": "Converters", "icon": "🌬️", "description": "Convert Pascal, Bar, PSI and Atmospheres.", "keywords": "pressure pascal bar psi atm", "featured": false, "popular": false, "status": "ready"}, {"id": "conv-energy", "name": "Energy Converter", "slug": "conv-energy", "category": "Converters", "icon": "⚡", "description": "Convert Joules, Calories, kcal, Wh and kWh.", "keywords": "energy joule calorie kwh", "featured": false, "popular": false, "status": "ready"}, {"id": "conv-power", "name": "Power Converter", "slug": "conv-power", "category": "Converters", "icon": "🔌", "description": "Convert Watts, Kilowatts, Megawatts and Horsepower.", "keywords": "power watt kw horsepower hp", "featured": false, "popular": false, "status": "ready"}, {"id": "pass-gen", "name": "Password Generator", "slug": "pass-gen", "category": "Generators", "icon": "🔑", "description": "Generate strong random passwords with custom rules.", "keywords": "password generator secure random", "featured": false, "popular": true, "isNew": true, "status": "ready"}, {"id": "css-gradient", "name": "CSS Gradient Generator", "slug": "css-gradient", "category": "CSS Tools", "icon": "🌅", "description": "Build linear CSS gradients with live preview and copyable code.", "keywords": "css gradient linear color background", "featured": false, "popular": false, "isNew": true, "status": "ready"}, {"id": "seo-meta", "name": "SEO Meta Tag Generator", "slug": "seo-meta", "category": "SEO Tools", "icon": "🚀", "description": "Create SEO title, description and OpenGraph meta tags.", "keywords": "seo meta tags opengraph og html", "featured": false, "popular": false, "isNew": true, "status": "ready"}, {"id": "slug-gen", "name": "URL Slug Generator", "slug": "slug-gen", "category": "SEO Tools", "icon": "🔗", "description": "Convert titles into clean, SEO-friendly URL slugs.", "keywords": "slug url seo permalink generator", "featured": false, "popular": false, "status": "ready"}, {"id": "web-ua", "name": "Browser & Screen Info", "slug": "web-ua", "category": "Web Tools", "icon": "🖥️", "description": "Inspect viewport size, device pixel ratio and user agent.", "keywords": "browser screen viewport user agent", "featured": false, "popular": false, "status": "ready"}, {"id": "prod-pomo", "name": "Pomodoro Focus Timer", "slug": "prod-pomo", "category": "Productivity", "icon": "🍅", "description": "25/5 minute focus timer with start, pause and reset.", "keywords": "pomodoro timer focus productivity", "featured": false, "popular": false, "isNew": true, "status": "ready"}, {"id": "edu-gpa", "name": "Marks Percentage & CGPA", "slug": "edu-gpa", "category": "Education", "icon": "🎓", "description": "Convert marks to percentage and Indian CGPA (9.5x) instantly.", "keywords": "cgpa gpa percentage marks education", "featured": false, "popular": false, "status": "ready"}, {"id": "doc-md", "name": "Markdown Previewer", "slug": "doc-md", "category": "Document Tools", "icon": "📘", "description": "Write Markdown and preview rendered HTML in real time.", "keywords": "markdown preview document html", "featured": false, "popular": false, "status": "ready"}, {"id": "file-checksum", "name": "File SHA-256 Checksum", "slug": "file-checksum", "category": "File Tools", "icon": "🔏", "description": "Compute SHA-256 hash of any local file for verification.", "keywords": "file checksum sha256 hash verify", "featured": false, "popular": false, "isNew": true, "status": "ready"}, {"id": "vid-compress", "name": "Video Compressor", "slug": "vid-compress", "category": "Video Tools", "icon": "🎬", "description": "High-efficiency browser video compression.", "keywords": "video compress mp4 size", "featured": false, "popular": false, "status": "coming_soon"}, {"id": "aud-convert", "name": "Audio Format Converter", "slug": "aud-convert", "category": "Audio Tools", "icon": "🎵", "description": "Convert MP3, WAV and OGG audio files locally.", "keywords": "audio mp3 wav convert", "featured": false, "popular": false, "status": "coming_soon"}];
+  var CATEGORIES = [{"name": "PDF Tools", "icon": "📑"}, {"name": "Image Tools", "icon": "🖼️"}, {"name": "Video Tools", "icon": "🎬"}, {"name": "Audio Tools", "icon": "🎵"}, {"name": "Document Tools", "icon": "📘"}, {"name": "Text Tools", "icon": "📝"}, {"name": "Developer Tools", "icon": "💻"}, {"name": "Calculator Tools", "icon": "🧮"}, {"name": "Finance Tools", "icon": "🏦"}, {"name": "Date & Time", "icon": "📅"}, {"name": "Converters", "icon": "🔄"}, {"name": "Security & Encoding", "icon": "🔐"}, {"name": "QR & Barcode", "icon": "📱"}, {"name": "Color Tools", "icon": "🎨"}, {"name": "CSS Tools", "icon": "💅"}, {"name": "SEO Tools", "icon": "🚀"}, {"name": "Web Tools", "icon": "🌐"}, {"name": "Productivity", "icon": "⚡"}, {"name": "Education", "icon": "🎓"}, {"name": "File Tools", "icon": "📁"}, {"name": "Generators", "icon": "✨"}];
+  var LOADED_SCRIPTS = {};
+
+  function esc(s){
+    return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  function toast(msg){
+    var el=document.getElementById('tbh-toast');
+    if(!el||!msg)return;
+    el.textContent=msg;
+    el.classList.add('show');
+    clearTimeout(el._t);
+    el._t=setTimeout(function(){el.classList.remove('show');},2400);
+  }
+
+  function getFavs(){
+    try{return JSON.parse(localStorage.getItem('tbh_favs')||'[]');}catch(e){return [];}
+  }
+  function toggleFav(id){
+    var f=getFavs();
+    var idx=f.indexOf(id);
+    if(idx>-1){f.splice(idx,1);toast('Removed from Favorites');}
+    else{f.unshift(id);toast('Added to Favorites');}
+    try{localStorage.setItem('tbh_favs',JSON.stringify(f));}catch(e){}
+    return idx===-1;
+  }
+  function isFav(id){return getFavs().indexOf(id)>-1;}
+
+  function getHistory(){
+    try{return JSON.parse(localStorage.getItem('tbh_history')||'[]');}catch(e){return [];}
+  }
+  function addHistory(id){
+    var h=getHistory().filter(function(x){return x.id!==id;});
+    h.unshift({id:id,ts:Date.now()});
+    if(h.length>30) h=h.slice(0,30);
+    try{localStorage.setItem('tbh_history',JSON.stringify(h));}catch(e){}
+  }
+  function clearHistory(){
+    try{localStorage.removeItem('tbh_history');}catch(e){}
+    toast('History cleared');
+  }
+
+  function searchTools(q){
+    var s=String(q||'').trim().toLowerCase();
+    if(!s) return TOOLS;
+    var parts=s.split(/\s+/);
+    return TOOLS.filter(function(t){
+      var hay=(t.name+' '+t.category+' '+t.description+' '+t.keywords).toLowerCase();
+      return parts.every(function(p){return hay.indexOf(p)>-1;});
+    });
+  }
+
+  function renderToolCard(t){
+    var fav=isFav(t.id);
+    var badge=t.status==='coming_soon'?'<span class="tbh-pill tbh-pill-warn">Coming Soon</span>':(t.isNew?'<span class="tbh-pill tbh-pill-cyan">New</span>':'');
+    return '<div class="tbh-tool-card" data-tool-id="'+esc(t.id)+'">'+
+      '<a href="tool.html?slug='+encodeURIComponent(t.slug)+'" style="display:flex;gap:12px;flex:1;min-width:0;color:inherit;">'+
+        '<div class="tbh-tool-ico">'+esc(t.icon)+'</div>'+
+        '<div class="tbh-tool-body">'+
+          '<div class="tbh-tool-name">'+esc(t.name)+' '+badge+'</div>'+
+          '<div class="tbh-tool-desc">'+esc(t.description)+'</div>'+
+          '<div class="tbh-tool-meta"><span class="tbh-pill">'+esc(t.category)+'</span></div>'+
+        '</div>'+
+      '</a>'+
+      '<button type="button" class="tbh-fav-btn'+(fav?' is-fav':'')+'" aria-label="Favorite '+esc(t.name)+'" onclick="TBH.onFavClick(this,\''+esc(t.id)+'\')">'+
+        '<svg viewBox="0 0 24 24"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg>'+
+      '</button>'+
+    '</div>';
+  }
+
+  function onFavClick(btn,id){
+    var active=toggleFav(id);
+    btn.classList.toggle('is-fav',active);
+    if(typeof window.onTbhFavChanged==='function') window.onTbhFavChanged();
+  }
+
+  function loadScript(url){
+    if(LOADED_SCRIPTS[url]) return LOADED_SCRIPTS[url];
+    LOADED_SCRIPTS[url]=new Promise(function(resolve,reject){
+      var s=document.createElement('script');
+      s.src=url;s.async=true;
+      s.onload=function(){resolve();};
+      s.onerror=function(){delete LOADED_SCRIPTS[url];reject(new Error('Unable to load tool engine. Please check your connection and try again.'));};
+      document.head.appendChild(s);
+    });
+    return LOADED_SCRIPTS[url];
+  }
+
+  function copyText(txt){
+    if(!txt){toast('Nothing to copy.');return;}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){toast('Copied to clipboard');}).catch(function(){fallbackCopy(txt);});
+    }else fallbackCopy(txt);
+  }
+  function fallbackCopy(txt){
+    var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');toast('Copied to clipboard');}catch(e){toast('Please try again.');}
+    document.body.removeChild(ta);
+  }
+
+  function downloadBlob(blob,filename){
+    var u=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=u;a.download=filename;document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1500);
+  }
+
+  function shareTool(title,text){
+    if(navigator.share){
+      navigator.share({title:title||'TOOLBOX HUB',text:text||'',url:location.href}).catch(function(){});
+    }else{
+      copyText(location.href);
+      toast('Tool link copied!');
+    }
+  }
+
+  // Theme Toggle
+  var tBtn=document.getElementById('tbh-theme-toggle');
+  if(tBtn){
+    tBtn.addEventListener('click',function(){
+      var dark=document.documentElement.getAttribute('data-theme')==='dark';
+      if(dark){document.documentElement.removeAttribute('data-theme');localStorage.setItem('tbh_theme','light');}
+      else{document.documentElement.setAttribute('data-theme','dark');localStorage.setItem('tbh_theme','dark');}
+    });
+  }
+
+  // Desktop Top Search
+  var topS=document.getElementById('tbh-top-search');
+  if(topS){
+    topS.addEventListener('keydown',function(e){
+      if(e.key==='Enter'){
+        e.preventDefault();
+        location.href='tools.html?q='+encodeURIComponent(topS.value.trim());
+      }
+    });
+  }
+
+  // Active Nav Highlight
+  var path=(location.pathname||'').toLowerCase();
+  var pageKey='index';
+  if(path.indexOf('tools')>-1||path.indexOf('tool.html')>-1) pageKey='tools';
+  else if(path.indexOf('favorites')>-1) pageKey='favorites';
+  else if(path.indexOf('history')>-1) pageKey='history';
+  var navs=document.querySelectorAll('[data-nav]');
+  for(var i=0;i<navs.length;i++){
+    if(navs[i].getAttribute('data-nav')===pageKey) navs[i].classList.add('active');
+  }
+
+  window.TBH={
+    TOOLS:TOOLS,CATEGORIES:CATEGORIES,esc:esc,toast:toast,
+    getFavs:getFavs,toggleFav:toggleFav,isFav:isFav,onFavClick:onFavClick,
+    getHistory:getHistory,addHistory:addHistory,clearHistory:clearHistory,
+    searchTools:searchTools,renderToolCard:renderToolCard,
+    loadScript:loadScript,copyText:copyText,downloadBlob:downloadBlob,shareTool:shareTool
+  };
+})();
+</script>
+</body>
+</html>

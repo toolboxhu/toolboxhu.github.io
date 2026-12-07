@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Favorites — TOOLBOX HUB</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#2563EB" />
+<meta name="description" content="TOOLBOX HUB — Powerful Tools. Simple. Fast. All-in-one browser-based PDF, Image, Text, Developer, QR, Calculator, Finance & Converter utilities." />
+<meta property="og:title" content="TOOLBOX HUB — Powerful Tools. Simple. Fast." />
+<meta property="og:description" content="Fast, privacy-first browser-based utilities for PDF, Image, Text, Developer, QR, Calculators & Converters." />
+<meta property="og:type" content="website" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<link rel="stylesheet" type="text/css" href="styles.css" />
+<script>
+(function(){
+  try{
+    var t=localStorage.getItem('tbh_theme');
+    if(!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t='dark';
+    if(t==='dark') document.documentElement.setAttribute('data-theme','dark');
+  }catch(e){}
+})();
+</script>
+<link rel="manifest" href="manifest.json" />
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("service-worker.js").catch(function(){});}</script>
+</head>
+<body>
+<aside class="tbh-sidebar" aria-label="Main Navigation">
+  <a href="index.html" class="tbh-side-brand">
+    <span class="tbh-logo-box"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18M10 13v2h4v-2"/></svg></span>
+    <div><div style="font-weight:900;font-size:15px;color:var(--text);">TOOLBOX HUB</div><div style="font-size:10.5px;color:var(--muted);">Powerful Tools. Simple. Fast.</div></div>
+  </a>
+  <a href="index.html" class="tbh-side-link" data-nav="index"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</a>
+  <a href="tools.html" class="tbh-side-link" data-nav="tools"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>All Tools</a>
+  <a href="favorites.html" class="tbh-side-link" data-nav="favorites"><svg viewBox="0 0 24 24"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg>Favorites</a>
+  <a href="history.html" class="tbh-side-link" data-nav="history"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>History</a>
+  <div class="tbh-side-section">Quick Categories</div>
+  <a href="tools.html?cat=PDF+Tools" class="tbh-side-link">PDF Tools</a>
+  <a href="tools.html?cat=Image+Tools" class="tbh-side-link">Image Tools</a>
+  <a href="tools.html?cat=Text+Tools" class="tbh-side-link">Text Tools</a>
+  <a href="tools.html?cat=Developer+Tools" class="tbh-side-link">Developer Tools</a>
+  <a href="tools.html?cat=QR+%26+Barcode" class="tbh-side-link">QR &amp; Barcode</a>
+  <a href="tools.html?cat=Calculator+Tools" class="tbh-side-link">Calculators</a>
+  <a href="tools.html?cat=Finance+Tools" class="tbh-side-link">Finance Tools</a>
+  <a href="tools.html?cat=Converters" class="tbh-side-link">Converters</a>
+</aside>
+
+<header class="tbh-header">
+  <a href="index.html" class="tbh-brand">
+    <span class="tbh-logo-box"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>
+    <span>TOOLBOX HUB<span class="tbh-brand-sub">Powerful Tools. Simple. Fast.</span></span>
+  </a>
+  <div class="tbh-header-search">
+    <span class="tbh-search-icon" style="left:12px;"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+    <input type="search" id="tbh-top-search" placeholder="Search 95+ tools (pdf, image, qr, emi, json...)" autocomplete="off" />
+  </div>
+  <div class="tbh-header-actions">
+    <a href="tools.html?focus=1" class="tbh-icon-btn" aria-label="Search tools" title="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+    <button type="button" class="tbh-icon-btn" id="tbh-theme-toggle" aria-label="Toggle dark mode" title="Toggle Theme"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+<main class="tbh-main" id="tbh-main">
+<div class="tbh-sec-head" style="margin-top:4px;">
+  <h1 class="tbh-sec-title" style="font-size:20px;">⭐ Favorite Tools</h1>
+  <a href="tools.html" class="tbh-sec-link">Add More &rarr;</a>
+</div>
+<div id="fav-grid" class="tbh-grid"></div>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  if(!window.TBH) return;
+  function render(){
+    var ids=TBH.getFavs();
+    var list=ids.map(function(id){return TBH.TOOLS.find(function(t){return t.id===id;});}).filter(Boolean);
+    var grid=document.getElementById('fav-grid');
+    if(!list.length){
+      grid.innerHTML='<div class="tbh-card" style="text-align:center;padding:30px 16px;"><div style="font-size:32px;margin-bottom:8px;">⭐</div><h3 style="margin-bottom:6px;">No Favorites Yet</h3><p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Tap the star icon on any tool to save it here for instant access.</p><a href="tools.html" class="tbh-btn tbh-btn-sm">Browse Tools</a></div>';
+    }else{
+      grid.innerHTML=list.map(TBH.renderToolCard).join('');
+    }
+  }
+  window.onTbhFavChanged=render;
+  render();
+});
+</script>
+</main>
+<footer class="tbh-footer">
+  <div style="font-weight:900;font-size:15px;color:var(--text);">TOOLBOX HUB</div>
+  <div style="font-size:12px;margin-top:2px;">"Powerful Tools. Simple. Fast."</div>
+  <div class="tbh-footer-links">
+    <a href="index.html">Home</a>
+    <a href="tools.html">All Tools</a>
+    <a href="tools.html#categories">Categories</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div style="font-size:11.5px;">&copy; 2026 TOOLBOX HUB &bull; Open Source (MIT)</div>
+</footer>
+
+<nav class="tbh-bnav" aria-label="Mobile Navigation">
+  <a href="index.html" class="tbh-bnav-item" data-nav="index"><span class="tbh-bnav-ico"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span><span>Home</span></a>
+  <a href="tools.html" class="tbh-bnav-item" data-nav="tools"><span class="tbh-bnav-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span>Tools</span></a>
+  <a href="favorites.html" class="tbh-bnav-item" data-nav="favorites"><span class="tbh-bnav-ico"><svg viewBox="0 0 24 24"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg></span><span>Favorites</span></a>
+  <a href="history.html" class="tbh-bnav-item" data-nav="history"><span class="tbh-bnav-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><span>History</span></a>
+</nav>
+<div id="tbh-toast" class="tbh-toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var TOOLS = [{"id": "pdf-merge", "name": "PDF Merge", "slug": "pdf-merge", "category": "PDF Tools", "icon": "📑", "description": "Combine multiple PDF files into a single document locally.", "keywords": "pdf merge combine join", "featured": true, "popular": true, "status": "ready"}, {"id": "pdf-split", "name": "PDF Split", "slug": "pdf-split", "category": "PDF Tools", "icon": "✂️", "description": "Split a PDF into individual pages or custom page ranges.", "keywords": "pdf split separate pages", "featured": false, "popular": true, "status": "ready"}, {"id": "pdf-compress", "name": "PDF Compress", "slug": "pdf-compress", "category": "PDF Tools", "icon": "🗜️", "description": "Optimize PDF structure to reduce file size in your browser.", "keywords": "pdf compress shrink optimize size", "featured": true, "popular": true, "status": "ready"}, {"id": "pdf-to-jpg", "name": "PDF to JPG", "slug": "pdf-to-jpg", "category": "PDF Tools", "icon": "🖼️", "description": "Render PDF pages into high-resolution JPG images.", "keywords": "pdf to jpg image convert render", "featured": true, "popular": true, "status": "ready"}, {"id": "jpg-to-pdf", "name": "JPG to PDF", "slug": "jpg-to-pdf", "category": "PDF Tools", "icon": "📄", "description": "Convert one or more JPG/PNG images into a clean PDF.", "keywords": "jpg png image to pdf convert", "featured": false, "popular": true, "status": "ready"}, {"id": "pdf-extract", "name": "PDF Page Extractor", "slug": "pdf-extract", "category": "PDF Tools", "icon": "📤", "description": "Extract specific pages (e.g. 1,3-5) into a new PDF.", "keywords": "pdf extract pages subset", "featured": false, "popular": false, "status": "ready"}, {"id": "pdf-delete", "name": "PDF Page Delete", "slug": "pdf-delete", "category": "PDF Tools", "icon": "🗑️", "description": "Remove unwanted pages from any PDF document.", "keywords": "pdf delete remove pages", "featured": false, "popular": false, "status": "ready"}, {"id": "pdf-rotate", "name": "PDF Rotate", "slug": "pdf-rotate", "category": "PDF Tools", "icon": "🔄", "description": "Rotate all or selected PDF pages by 90°, 180°, or 270°.", "keywords": "pdf rotate orientation turn", "featured": false, "popular": false, "status": "ready"}, {"id": "pdf-reorder", "name": "PDF Reorder", "slug": "pdf-reorder", "category": "PDF Tools", "icon": "🔀", "description": "Rearrange PDF page order using a custom page sequence.", "keywords": "pdf reorder arrange sort pages", "featured": false, "popular": false, "status": "ready"}, {"id": "pdf-metadata", "name": "PDF Metadata Viewer", "slug": "pdf-metadata", "category": "PDF Tools", "icon": "ℹ️", "description": "Inspect title, author, creator, page count and dates of a PDF.", "keywords": "pdf metadata info properties", "featured": false, "popular": false, "status": "ready"}, {"id": "img-compress", "name": "Image Compressor", "slug": "img-compress", "category": "Image Tools", "icon": "📦", "description": "Reduce JPG/WEBP image size with adjustable quality slider.", "keywords": "image compress shrink photo size", "featured": true, "popular": true, "status": "ready"}, {"id": "img-resize", "name": "Image Resizer", "slug": "img-resize", "category": "Image Tools", "icon": "📐", "description": "Resize images to exact pixel dimensions with aspect lock.", "keywords": "image resize scale dimensions width height", "featured": true, "popular": true, "status": "ready"}, {"id": "img-crop", "name": "Image Cropper", "slug": "img-crop", "category": "Image Tools", "icon": "✂️", "description": "Crop images by custom coordinates or preset aspect ratios.", "keywords": "image crop cut trim photo", "featured": false, "popular": false, "status": "ready"}, {"id": "jpg-to-png", "name": "JPG to PNG", "slug": "jpg-to-png", "category": "Image Tools", "icon": "🔁", "description": "Convert JPEG photos into lossless PNG images instantly.", "keywords": "jpg jpeg to png convert", "featured": false, "popular": true, "status": "ready"}, {"id": "png-to-jpg", "name": "PNG to JPG", "slug": "png-to-jpg", "category": "Image Tools", "icon": "🔁", "description": "Convert PNG images to lightweight JPG with white background.", "keywords": "png to jpg jpeg convert", "featured": false, "popular": false, "status": "ready"}, {"id": "webp-conv", "name": "WEBP Converter", "slug": "webp-conv", "category": "Image Tools", "icon": "⚡", "description": "Convert images to or from modern WEBP format.", "keywords": "webp convert jpg png image", "featured": false, "popular": false, "status": "ready"}, {"id": "img-to-pdf", "name": "Image to PDF", "slug": "img-to-pdf", "category": "Image Tools", "icon": "📑", "description": "Combine multiple photos into a printable PDF file.", "keywords": "image photo to pdf", "featured": false, "popular": false, "status": "ready"}, {"id": "img-meta", "name": "Image Metadata Viewer", "slug": "img-meta", "category": "Image Tools", "icon": "🔍", "description": "View file size, MIME type, resolution, megapixels and ratio.", "keywords": "image metadata exif info", "featured": false, "popular": false, "status": "ready"}, {"id": "img-dim", "name": "Image Dimension Checker", "slug": "img-dim", "category": "Image Tools", "icon": "📏", "description": "Instantly check width, height, aspect ratio and orientation.", "keywords": "image dimension width height pixels", "featured": false, "popular": false, "status": "ready"}, {"id": "base64-img", "name": "Base64 Image", "slug": "base64-img", "category": "Image Tools", "icon": "🧬", "description": "Convert any image to Base64 data URI or decode Base64 to image.", "keywords": "base64 image encode decode data uri", "featured": false, "popular": false, "status": "ready"}, {"id": "favicon-gen", "name": "Favicon Generator", "slug": "favicon-gen", "category": "Image Tools", "icon": "⭐", "description": "Generate 16x16, 32x32, 48x48 and 180x180 PNG favicons.", "keywords": "favicon icon generator website", "featured": false, "popular": false, "isNew": true, "status": "ready"}, {"id": "color-picker", "name": "Color Picker", "slug": "color-picker", "category": "Color Tools", "icon": "🎨", "description": "Pick colors from a palette or uploaded image in HEX, RGB & HSL.", "keywords": "color picker eyedropper hex rgb hsl", "featured": false, "popular": true, "status": "ready"}, {"id": "word-counter", "name": "Word Counter", "slug": "word-counter", "category": "Text Tools", "icon": "📝", "description": "Count words, characters, sentences, paragraphs and reading time.", "keywords": "word counter count text length", "featured": true, "popular": true, "status": "ready"}, {"id": "char-counter", "name": "Character Counter", "slug": "char-counter", "category": "Text Tools", "icon": "🔤", "description": "Count characters with/without spaces and check social limits.", "keywords": "character counter length sms twitter", "featured": false, "popular": false, "status": "ready"}, {"id": "text-upper", "name": "Uppercase Converter", "slug": "text-upper", "category": "Text Tools", "icon": "🔠", "description": "Convert all letters in your text to UPPERCASE.", "keywords": "uppercase caps text case", "featured": false, "popular": false, "status": "ready"}, {"id": "text-lower", "name": "Lowercase Converter", "slug": "text-lower", "category": "Text Tools", "icon": "🔡", "description": "Convert all letters in your text to lowercase.", "keywords": "lowercase small letters text case", "featured": false, "popular": false, "status": "ready"}, {"id": "text-title", "name": "Title Case Converter", "slug": "text-title", "category": "Text Tools", "icon": "🏷️", "description": "Capitalize the first letter of every word cleanly.", "keywords": "title case capitalize headline", "featured": false, "popular": false, "status": "ready"}, {"id": "remove-dupes", "name": "Remove Duplicate Lines", "slug": "remove-dupes", "category": "Text Tools", "icon": "🧹", "description": "Deduplicate lists while preserving original line order.", "keywords": "remove duplicate lines unique list", "featured": false, "popular": true, "status": "ready"}, {"id": "sort-lines", "name": "Sort Lines", "slug": "sort-lines", "category": "Text Tools", "icon": "↕️", "description": "Sort lines alphabetically (A–Z, Z–A), numerically, or reverse.", "keywords": "sort lines alphabetical order", "featured": false, "popular": false, "status": "ready"}, {"id": "remove-blanks", "name": "Remove Blank Lines", "slug": "remove-blanks", "category": "Text Tools", "icon": "🧽", "description": "Strip empty and whitespace-only lines from text.", "keywords": "remove blank empty lines", "featured": false, "popular": false, "status": "ready"}, {"id": "find-replace", "name": "Find & Replace", "slug": "find-replace", "category": "Text Tools", "icon": "🔎", "description": "Search and replace text with optional regex and case toggle.", "keywords": "find replace substitute text", "featured": false, "popular": false, "status": "ready"}, {"id": "text-cleaner", "name": "Text Cleaner", "slug": "text-cleaner", "category": "Text Tools", "icon": "✨", "description": "Trim extra spaces, strip HTML tags, and normalize line breaks.", "keywords": "text cleaner format strip whitespace", "featured": false, "popular": false, "status": "ready"}, {"id": "url-extract", "name": "URL Extractor", "slug": "url-extract", "category": "Text Tools", "icon": "🔗", "description": "Extract all HTTP/HTTPS links from any block of text.", "keywords": "url link extractor scrape", "featured": false, "popular": false, "status": "ready"}, {"id": "email-extract", "name": "Email Extractor", "slug": "email-extract", "category": "Text Tools", "icon": "📧", "description": "Find and extract unique email addresses from text.", "keywords": "email extractor parse addresses", "featured": false, "popular": false, "status": "ready"}, {"id": "num-extract", "name": "Number Extractor", "slug": "num-extract", "category": "Text Tools", "icon": "🔢", "description": "Pull all integers and decimal numbers out of raw text.", "keywords": "number extractor digits parse", "featured": false, "popular": false, "status": "ready"}, {"id": "json-format", "name": "JSON Formatter", "slug": "json-format", "category": "Developer Tools", "icon": "{}", "description": "Beautify and indent JSON with syntax validation.", "keywords": "json formatter beautify pretty print", "featured": true, "popular": true, "status": "ready"}, {"id": "json-validate", "name": "JSON Validator", "slug": "json-validate", "category": "Developer Tools", "icon": "✅", "description": "Validate JSON syntax and pinpoint exact errors.", "keywords": "json validator lint check", "featured": false, "popular": false, "status": "ready"}, {"id": "json-minify", "name": "JSON Minifier", "slug": "json-minify", "category": "Developer Tools", "icon": "🗜️", "description": "Remove all whitespace to produce compact JSON.", "keywords": "json minify compress compact", "featured": false, "popular": false, "status": "ready"}, {"id": "xml-format", "name": "XML Formatter", "slug": "xml-format", "category": "Developer Tools", "icon": "📰", "description": "Format and indent XML documents for easy reading.", "keywords": "xml formatter beautify indent", "featured": false, "popular": false, "status": "ready"}, {"id": "yaml-to-json", "name": "YAML to JSON", "slug": "yaml-to-json", "category": "Developer Tools", "icon": "🔄", "description": "Convert YAML configuration into valid JSON.", "keywords": "yaml to json convert config", "featured": false, "popular": false, "isNew": true, "status": "ready"}, {"id": "base64-enc", "name": "Base64 Encoder", "slug": "base64-enc", "category": "Security & Encoding", "icon": "🔐", "description": "Encode UTF-8 text into Base64 strings safely.", "keywords": "base64 encode string", "featured": false, "popular": true, "status": "ready"}, {"id": "base64-dec", "name": "Base64 Decoder", "slug": "base64-dec", "category": "Security & Encoding", "icon": "🔓", "description": "Decode Base64 strings back into readable text.", "keywords": "base64 decode string", "featured": false, "popular": false, "status": "ready"}, {"id": "url-enc", "name": "URL Encoder", "slug": "url-enc", "category": "Security & Encoding", "icon": "🌐", "description": "Percent-encode URLs and query parameters.", "keywords": "url encode uri component", "featured": false, "popular": false, "status": "ready"}, {"id": "url-dec", "name": "URL Decoder", "slug": "url-dec", "category": "Security & Encoding", "icon": "🌐", "description": "Decode percent-encoded URLs back to plain text.", "keywords": "url decode uri", "featured": false, "popular": false, "status": "ready"}, {"id": "html-enc", "name": "HTML Encoder", "slug": "html-enc", "category": "Security & Encoding", "icon": "🛡️", "description": "Escape HTML special characters to prevent XSS.", "keywords": "html encode escape entities", "featured": false, "popular": false, "status": "ready"}, {"id": "html-dec", "name": "HTML Decoder", "slug": "html-dec", "category": "Security & Encoding", "icon": "📄", "description": "Decode HTML entities back to original characters.", "keywords": "html decode unescape entities", "featured": false, "popular": false, "status": "ready"}, {"id": "jwt-dec", "name": "JWT Decoder", "slug": "jwt-dec", "category": "Developer Tools", "icon": "🎫", "description": "Inspect JWT header and payload claims locally.", "keywords": "jwt decode token json web token", "featured": false, "popular": false, "status": "ready"}, {"id": "uuid-gen", "name": "UUID Generator", "slug": "uuid-gen", "category": "Generators", "icon": "🆔", "description": "Generate cryptographically secure UUID v4 identifiers.", "keywords": "uuid guid generator random v4", "featured": false, "popular": true, "status": "ready"}, {"id": "hash-gen", "name": "Hash Generator", "slug": "hash-gen", "category": "Security & Encoding", "icon": "#️⃣", "description": "Generate SHA-1, SHA-256, SHA-384 & SHA-512 hashes locally.", "keywords": "hash sha256 sha512 sha1 crypto", "featured": false, "popular": false, "status": "ready"}, {"id": "unix-ts", "name": "Unix Timestamp", "slug": "unix-ts", "category": "Date & Time", "icon": "⏱️", "description": "Convert Unix timestamps to human-readable dates and back.", "keywords": "unix timestamp epoch date converter", "featured": false, "popular": false, "status": "ready"}, {"id": "regex-test", "name": "Regex Tester", "slug": "regex-test", "category": "Developer Tools", "icon": "🧪", "description": "Test JavaScript regular expressions with live match highlights.", "keywords": "regex regexp tester pattern match", "featured": false, "popular": false, "status": "ready"}, {"id": "html-format", "name": "HTML Formatter", "slug": "html-format", "category": "Developer Tools", "icon": "🧩", "description": "Cleanly indent and format raw HTML markup.", "keywords": "html formatter beautify indent", "featured": false, "popular": false, "status": "ready"}, {"id": "css-format", "name": "CSS Formatter", "slug": "css-format", "category": "CSS Tools", "icon": "💅", "description": "Beautify minified CSS stylesheets with proper indentation.", "keywords": "css formatter beautify pretty", "featured": false, "popular": false, "status": "ready"}, {"id": "css-minify", "name": "CSS Minifier", "slug": "css-minify", "category": "CSS Tools", "icon": "⚡", "description": "Minify CSS by removing comments and extra whitespace.", "keywords": "css minify compress optimize", "featured": false, "popular": false, "status": "ready"}, {"id": "sql-format", "name": "SQL Formatter", "slug": "sql-format", "category": "Developer Tools", "icon": "🗄️", "description": "Format SQL queries with clean keywords and line breaks.", "keywords": "sql formatter beautify query", "featured": false, "popular": false, "status": "ready"}, {"id": "hex-rgb", "name": "HEX / RGB Converter", "slug": "hex-rgb", "category": "Color Tools", "icon": "🌈", "description": "Convert between HEX, RGB and HSL color formats.", "keywords": "hex rgb hsl color converter", "featured": false, "popular": false, "status": "ready"}, {"id": "qr-gen", "name": "QR Generator", "slug": "qr-gen", "category": "QR & Barcode", "icon": "📱", "description": "Generate downloadable QR codes for any link or text.", "keywords": "qr code generator create", "featured": true, "popular": true, "status": "ready"}, {"id": "qr-wifi", "name": "WiFi QR", "slug": "qr-wifi", "category": "QR & Barcode", "icon": "📶", "description": "Create a scannable QR code to connect guests to WiFi.", "keywords": "wifi qr code ssid password", "featured": false, "popular": true, "status": "ready"}, {"id": "qr-url", "name": "URL QR", "slug": "qr-url", "category": "QR & Barcode", "icon": "🔗", "description": "Generate a QR code that opens any website URL.", "keywords": "url website qr code", "featured": false, "popular": false, "status": "ready"}, {"id": "qr-text", "name": "Text QR", "slug": "qr-text", "category": "QR & Barcode", "icon": "💬", "description": "Encode plain text notes into a scannable QR code.", "keywords": "text note qr code", "featured": false, "popular": false, "status": "ready"}, {"id": "qr-contact", "name": "Contact QR (vCard)", "slug": "qr-contact", "category": "QR & Barcode", "icon": "👤", "description": "Create a vCard QR code to save contact info in one scan.", "keywords": "contact vcard qr code phone", "featured": false, "popular": false, "status": "ready"}, {"id": "qr-email", "name": "Email QR", "slug": "qr-email", "category": "QR & Barcode", "icon": "✉️", "description": "Generate a mailto QR code with pre-filled subject and body.", "keywords": "email mailto qr code", "featured": false, "popular": false, "status": "ready"}, {"id": "qr-sms", "name": "SMS QR", "slug": "qr-sms", "category": "QR & Barcode", "icon": "📩", "description": "Create a QR code that opens a pre-filled SMS message.", "keywords": "sms message qr code", "featured": false, "popular": false, "status": "ready"}, {"id": "qr-upi", "name": "UPI QR Generator", "slug": "qr-upi", "category": "QR & Barcode", "icon": "💳", "description": "Generate dynamic UPI payment QR codes (VPA, Name, Amount).", "keywords": "upi qr code payment india vpa", "featured": true, "popular": true, "isNew": true, "status": "ready"}, {"id": "barcode-gen", "name": "Barcode Generator", "slug": "barcode-gen", "category": "QR & Barcode", "icon": "📊", "description": "Generate CODE128, EAN13, UPC and CODE39 barcodes.", "keywords": "barcode generator code128 ean13", "featured": false, "popular": false, "status": "ready"}, {"id": "calc-basic", "name": "Basic Calculator", "slug": "calc-basic", "category": "Calculator Tools", "icon": "🧮", "description": "Clean, responsive arithmetic calculator for daily use.", "keywords": "basic calculator math add subtract", "featured": false, "popular": true, "status": "ready"}, {"id": "calc-sci", "name": "Scientific Calculator", "slug": "calc-sci", "category": "Calculator Tools", "icon": "🔬", "description": "Trigonometry, logs, powers, roots and constants.", "keywords": "scientific calculator sin cos log sqrt", "featured": false, "popular": false, "status": "ready"}, {"id": "calc-pct", "name": "Percentage Calculator", "slug": "calc-pct", "category": "Calculator Tools", "icon": "💯", "description": "Calculate X% of Y, percentage change, and ratios.", "keywords": "percentage calculator percent change", "featured": false, "popular": true, "status": "ready"}, {"id": "calc-gst", "name": "GST Calculator", "slug": "calc-gst", "category": "Finance Tools", "icon": "🧾", "description": "Calculate GST-inclusive and GST-exclusive amounts (5/12/18/28%).", "keywords": "gst tax calculator india cgst sgst", "featured": true, "popular": true, "status": "ready"}, {"id": "calc-emi", "name": "EMI Calculator", "slug": "calc-emi", "category": "Finance Tools", "icon": "🏦", "description": "Calculate monthly loan EMI, total interest and total payable.", "keywords": "emi loan calculator monthly installment", "featured": true, "popular": true, "status": "ready"}, {"id": "calc-loan", "name": "Loan Calculator", "slug": "calc-loan", "category": "Finance Tools", "icon": "💰", "description": "Estimate loan schedule, interest share and payoff summary.", "keywords": "loan calculator interest schedule", "featured": false, "popular": false, "status": "ready"}, {"id": "calc-interest", "name": "Interest Calculator", "slug": "calc-interest", "category": "Finance Tools", "icon": "📈", "description": "Compute both Simple Interest and Compound Interest.", "keywords": "simple compound interest calculator", "featured": false, "popular": false, "status": "ready"}, {"id": "calc-discount", "name": "Discount Calculator", "slug": "calc-discount", "category": "Calculator Tools", "icon": "🏷️", "description": "Find final sale price and total savings after discount.", "keywords": "discount sale price off calculator", "featured": false, "popular": false, "status": "ready"}, {"id": "calc-pl", "name": "Profit/Loss Calculator", "slug": "calc-pl", "category": "Finance Tools", "icon": "📊", "description": "Compute profit, loss, margin % and markup % instantly.", "keywords": "profit loss margin markup business", "featured": false, "popular": false, "status": "ready"}, {"id": "calc-age", "name": "Age Calculator", "slug": "calc-age", "category": "Date & Time", "icon": "🎂", "description": "Calculate exact age in years, months, days and next birthday.", "keywords": "age calculator dob birthday", "featured": false, "popular": true, "status": "ready"}, {"id": "calc-datediff", "name": "Date Difference", "slug": "calc-datediff", "category": "Date & Time", "icon": "📅", "description": "Find exact days, weeks, months and years between two dates.", "keywords": "date difference days between calendar", "featured": false, "popular": false, "status": "ready"}, {"id": "calc-bmi", "name": "BMI Calculator", "slug": "calc-bmi", "category": "Calculator Tools", "icon": "⚖️", "description": "Check Body Mass Index and healthy weight category.", "keywords": "bmi body mass index health weight", "featured": false, "popular": false, "status": "ready"}, {"id": "calc-bmr", "name": "BMR Calculator", "slug": "calc-bmr", "category": "Calculator Tools", "icon": "🔥", "description": "Estimate Basal Metabolic Rate and daily calorie needs.", "keywords": "bmr calories metabolism calculator", "featured": false, "popular": false, "status": "ready"}, {"id": "calc-sip", "name": "SIP Calculator", "slug": "calc-sip", "category": "Finance Tools", "icon": "🌱", "description": "Project mutual fund SIP wealth growth and returns.", "keywords": "sip mutual fund investment calculator", "featured": false, "popular": true, "isNew": true, "status": "ready"}, {"id": "calc-fd", "name": "FD Calculator", "slug": "calc-fd", "category": "Finance Tools", "icon": "🏛️", "description": "Calculate Fixed Deposit maturity value and interest earned.", "keywords": "fd fixed deposit maturity calculator", "featured": false, "popular": false, "status": "ready"}, {"id": "calc-rd", "name": "RD Calculator", "slug": "calc-rd", "category": "Finance Tools", "icon": "🪙", "description": "Calculate Recurring Deposit maturity amount and returns.", "keywords": "rd recurring deposit calculator", "featured": false, "popular": false, "status": "ready"}, {"id": "conv-length", "name": "Length Converter", "slug": "conv-length", "category": "Converters", "icon": "📏", "description": "Convert meters, km, miles, feet, inches, cm and mm.", "keywords": "length distance meter km feet inch mile", "featured": false, "popular": true, "status": "ready"}, {"id": "conv-weight", "name": "Weight Converter", "slug": "conv-weight", "category": "Converters", "icon": "⚖️", "description": "Convert kg, grams, pounds, ounces and metric tons.", "keywords": "weight mass kg gram lb ounce ton", "featured": false, "popular": false, "status": "ready"}, {"id": "conv-area", "name": "Area Converter", "slug": "conv-area", "category": "Converters", "icon": "🗺️", "description": "Convert sq m, sq ft, acres, hectares and sq km.", "keywords": "area sqft sqm acre hectare land", "featured": false, "popular": false, "status": "ready"}, {"id": "conv-volume", "name": "Volume Converter", "slug": "conv-volume", "category": "Converters", "icon": "🧪", "description": "Convert liters, ml, gallons, cups and cubic meters.", "keywords": "volume liter ml gallon cup", "featured": false, "popular": false, "status": "ready"}, {"id": "conv-temp", "name": "Temperature Converter", "slug": "conv-temp", "category": "Converters", "icon": "🌡️", "description": "Convert Celsius, Fahrenheit and Kelvin accurately.", "keywords": "temperature celsius fahrenheit kelvin", "featured": false, "popular": false, "status": "ready"}, {"id": "conv-speed", "name": "Speed Converter", "slug": "conv-speed", "category": "Converters", "icon": "🏎️", "description": "Convert km/h, mph, m/s and knots.", "keywords": "speed kmh mph ms knots", "featured": false, "popular": false, "status": "ready"}, {"id": "conv-time", "name": "Time Converter", "slug": "conv-time", "category": "Converters", "icon": "⏳", "description": "Convert seconds, minutes, hours, days and weeks.", "keywords": "time seconds minutes hours days", "featured": false, "popular": false, "status": "ready"}, {"id": "conv-data", "name": "Data Storage Converter", "slug": "conv-data", "category": "Converters", "icon": "💾", "description": "Convert Bytes, KB, MB, GB, TB and PB.", "keywords": "data storage bytes kb mb gb tb", "featured": false, "popular": false, "status": "ready"}, {"id": "conv-pressure", "name": "Pressure Converter", "slug": "conv-pressure", "category": "Converters", "icon": "🌬️", "description": "Convert Pascal, Bar, PSI and Atmospheres.", "keywords": "pressure pascal bar psi atm", "featured": false, "popular": false, "status": "ready"}, {"id": "conv-energy", "name": "Energy Converter", "slug": "conv-energy", "category": "Converters", "icon": "⚡", "description": "Convert Joules, Calories, kcal, Wh and kWh.", "keywords": "energy joule calorie kwh", "featured": false, "popular": false, "status": "ready"}, {"id": "conv-power", "name": "Power Converter", "slug": "conv-power", "category": "Converters", "icon": "🔌", "description": "Convert Watts, Kilowatts, Megawatts and Horsepower.", "keywords": "power watt kw horsepower hp", "featured": false, "popular": false, "status": "ready"}, {"id": "pass-gen", "name": "Password Generator", "slug": "pass-gen", "category": "Generators", "icon": "🔑", "description": "Generate strong random passwords with custom rules.", "keywords": "password generator secure random", "featured": false, "popular": true, "isNew": true, "status": "ready"}, {"id": "css-gradient", "name": "CSS Gradient Generator", "slug": "css-gradient", "category": "CSS Tools", "icon": "🌅", "description": "Build linear CSS gradients with live preview and copyable code.", "keywords": "css gradient linear color background", "featured": false, "popular": false, "isNew": true, "status": "ready"}, {"id": "seo-meta", "name": "SEO Meta Tag Generator", "slug": "seo-meta", "category": "SEO Tools", "icon": "🚀", "description": "Create SEO title, description and OpenGraph meta tags.", "keywords": "seo meta tags opengraph og html", "featured": false, "popular": false, "isNew": true, "status": "ready"}, {"id": "slug-gen", "name": "URL Slug Generator", "slug": "slug-gen", "category": "SEO Tools", "icon": "🔗", "description": "Convert titles into clean, SEO-friendly URL slugs.", "keywords": "slug url seo permalink generator", "featured": false, "popular": false, "status": "ready"}, {"id": "web-ua", "name": "Browser & Screen Info", "slug": "web-ua", "category": "Web Tools", "icon": "🖥️", "description": "Inspect viewport size, device pixel ratio and user agent.", "keywords": "browser screen viewport user agent", "featured": false, "popular": false, "status": "ready"}, {"id": "prod-pomo", "name": "Pomodoro Focus Timer", "slug": "prod-pomo", "category": "Productivity", "icon": "🍅", "description": "25/5 minute focus timer with start, pause and reset.", "keywords": "pomodoro timer focus productivity", "featured": false, "popular": false, "isNew": true, "status": "ready"}, {"id": "edu-gpa", "name": "Marks Percentage & CGPA", "slug": "edu-gpa", "category": "Education", "icon": "🎓", "description": "Convert marks to percentage and Indian CGPA (9.5x) instantly.", "keywords": "cgpa gpa percentage marks education", "featured": false, "popular": false, "status": "ready"}, {"id": "doc-md", "name": "Markdown Previewer", "slug": "doc-md", "category": "Document Tools", "icon": "📘", "description": "Write Markdown and preview rendered HTML in real time.", "keywords": "markdown preview document html", "featured": false, "popular": false, "status": "ready"}, {"id": "file-checksum", "name": "File SHA-256 Checksum", "slug": "file-checksum", "category": "File Tools", "icon": "🔏", "description": "Compute SHA-256 hash of any local file for verification.", "keywords": "file checksum sha256 hash verify", "featured": false, "popular": false, "isNew": true, "status": "ready"}, {"id": "vid-compress", "name": "Video Compressor", "slug": "vid-compress", "category": "Video Tools", "icon": "🎬", "description": "High-efficiency browser video compression.", "keywords": "video compress mp4 size", "featured": false, "popular": false, "status": "coming_soon"}, {"id": "aud-convert", "name": "Audio Format Converter", "slug": "aud-convert", "category": "Audio Tools", "icon": "🎵", "description": "Convert MP3, WAV and OGG audio files locally.", "keywords": "audio mp3 wav convert", "featured": false, "popular": false, "status": "coming_soon"}];
+  var CATEGORIES = [{"name": "PDF Tools", "icon": "📑"}, {"name": "Image Tools", "icon": "🖼️"}, {"name": "Video Tools", "icon": "🎬"}, {"name": "Audio Tools", "icon": "🎵"}, {"name": "Document Tools", "icon": "📘"}, {"name": "Text Tools", "icon": "📝"}, {"name": "Developer Tools", "icon": "💻"}, {"name": "Calculator Tools", "icon": "🧮"}, {"name": "Finance Tools", "icon": "🏦"}, {"name": "Date & Time", "icon": "📅"}, {"name": "Converters", "icon": "🔄"}, {"name": "Security & Encoding", "icon": "🔐"}, {"name": "QR & Barcode", "icon": "📱"}, {"name": "Color Tools", "icon": "🎨"}, {"name": "CSS Tools", "icon": "💅"}, {"name": "SEO Tools", "icon": "🚀"}, {"name": "Web Tools", "icon": "🌐"}, {"name": "Productivity", "icon": "⚡"}, {"name": "Education", "icon": "🎓"}, {"name": "File Tools", "icon": "📁"}, {"name": "Generators", "icon": "✨"}];
+  var LOADED_SCRIPTS = {};
+
+  function esc(s){
+    return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  function toast(msg){
+    var el=document.getElementById('tbh-toast');
+    if(!el||!msg)return;
+    el.textContent=msg;
+    el.classList.add('show');
+    clearTimeout(el._t);
+    el._t=setTimeout(function(){el.classList.remove('show');},2400);
+  }
+
+  function getFavs(){
+    try{return JSON.parse(localStorage.getItem('tbh_favs')||'[]');}catch(e){return [];}
+  }
+  function toggleFav(id){
+    var f=getFavs();
+    var idx=f.indexOf(id);
+    if(idx>-1){f.splice(idx,1);toast('Removed from Favorites');}
+    else{f.unshift(id);toast('Added to Favorites');}
+    try{localStorage.setItem('tbh_favs',JSON.stringify(f));}catch(e){}
+    return idx===-1;
+  }
+  function isFav(id){return getFavs().indexOf(id)>-1;}
+
+  function getHistory(){
+    try{return JSON.parse(localStorage.getItem('tbh_history')||'[]');}catch(e){return [];}
+  }
+  function addHistory(id){
+    var h=getHistory().filter(function(x){return x.id!==id;});
+    h.unshift({id:id,ts:Date.now()});
+    if(h.length>30) h=h.slice(0,30);
+    try{localStorage.setItem('tbh_history',JSON.stringify(h));}catch(e){}
+  }
+  function clearHistory(){
+    try{localStorage.removeItem('tbh_history');}catch(e){}
+    toast('History cleared');
+  }
+
+  function searchTools(q){
+    var s=String(q||'').trim().toLowerCase();
+    if(!s) return TOOLS;
+    var parts=s.split(/\s+/);
+    return TOOLS.filter(function(t){
+      var hay=(t.name+' '+t.category+' '+t.description+' '+t.keywords).toLowerCase();
+      return parts.every(function(p){return hay.indexOf(p)>-1;});
+    });
+  }
+
+  function renderToolCard(t){
+    var fav=isFav(t.id);
+    var badge=t.status==='coming_soon'?'<span class="tbh-pill tbh-pill-warn">Coming Soon</span>':(t.isNew?'<span class="tbh-pill tbh-pill-cyan">New</span>':'');
+    return '<div class="tbh-tool-card" data-tool-id="'+esc(t.id)+'">'+
+      '<a href="tool.html?slug='+encodeURIComponent(t.slug)+'" style="display:flex;gap:12px;flex:1;min-width:0;color:inherit;">'+
+        '<div class="tbh-tool-ico">'+esc(t.icon)+'</div>'+
+        '<div class="tbh-tool-body">'+
+          '<div class="tbh-tool-name">'+esc(t.name)+' '+badge+'</div>'+
+          '<div class="tbh-tool-desc">'+esc(t.description)+'</div>'+
+          '<div class="tbh-tool-meta"><span class="tbh-pill">'+esc(t.category)+'</span></div>'+
+        '</div>'+
+      '</a>'+
+      '<button type="button" class="tbh-fav-btn'+(fav?' is-fav':'')+'" aria-label="Favorite '+esc(t.name)+'" onclick="TBH.onFavClick(this,\''+esc(t.id)+'\')">'+
+        '<svg viewBox="0 0 24 24"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg>'+
+      '</button>'+
+    '</div>';
+  }
+
+  function onFavClick(btn,id){
+    var active=toggleFav(id);
+    btn.classList.toggle('is-fav',active);
+    if(typeof window.onTbhFavChanged==='function') window.onTbhFavChanged();
+  }
+
+  function loadScript(url){
+    if(LOADED_SCRIPTS[url]) return LOADED_SCRIPTS[url];
+    LOADED_SCRIPTS[url]=new Promise(function(resolve,reject){
+      var s=document.createElement('script');
+      s.src=url;s.async=true;
+      s.onload=function(){resolve();};
+      s.onerror=function(){delete LOADED_SCRIPTS[url];reject(new Error('Unable to load tool engine. Please check your connection and try again.'));};
+      document.head.appendChild(s);
+    });
+    return LOADED_SCRIPTS[url];
+  }
+
+  function copyText(txt){
+    if(!txt){toast('Nothing to copy.');return;}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){toast('Copied to clipboard');}).catch(function(){fallbackCopy(txt);});
+    }else fallbackCopy(txt);
+  }
+  function fallbackCopy(txt){
+    var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');toast('Copied to clipboard');}catch(e){toast('Please try again.');}
+    document.body.removeChild(ta);
+  }
+
+  function downloadBlob(blob,filename){
+    var u=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=u;a.download=filename;document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1500);
+  }
+
+  function shareTool(title,text){
+    if(navigator.share){
+      navigator.share({title:title||'TOOLBOX HUB',text:text||'',url:location.href}).catch(function(){});
+    }else{
+      copyText(location.href);
+      toast('Tool link copied!');
+    }
+  }
+
+  // Theme Toggle
+  var tBtn=document.getElementById('tbh-theme-toggle');
+  if(tBtn){
+    tBtn.addEventListener('click',function(){
+      var dark=document.documentElement.getAttribute('data-theme')==='dark';
+      if(dark){document.documentElement.removeAttribute('data-theme');localStorage.setItem('tbh_theme','light');}
+      else{document.documentElement.setAttribute('data-theme','dark');localStorage.setItem('tbh_theme','dark');}
+    });
+  }
+
+  // Desktop Top Search
+  var topS=document.getElementById('tbh-top-search');
+  if(topS){
+    topS.addEventListener('keydown',function(e){
+      if(e.key==='Enter'){
+        e.preventDefault();
+        location.href='tools.html?q='+encodeURIComponent(topS.value.trim());
+      }
+    });
+  }
+
+  // Active Nav Highlight
+  var path=(location.pathname||'').toLowerCase();
+  var pageKey='index';
+  if(path.indexOf('tools')>-1||path.indexOf('tool.html')>-1) pageKey='tools';
+  else if(path.indexOf('favorites')>-1) pageKey='favorites';
+  else if(path.indexOf('history')>-1) pageKey='history';
+  var navs=document.querySelectorAll('[data-nav]');
+  for(var i=0;i<navs.length;i++){
+    if(navs[i].getAttribute('data-nav')===pageKey) navs[i].classList.add('active');
+  }
+
+  window.TBH={
+    TOOLS:TOOLS,CATEGORIES:CATEGORIES,esc:esc,toast:toast,
+    getFavs:getFavs,toggleFav:toggleFav,isFav:isFav,onFavClick:onFavClick,
+    getHistory:getHistory,addHistory:addHistory,clearHistory:clearHistory,
+    searchTools:searchTools,renderToolCard:renderToolCard,
+    loadScript:loadScript,copyText:copyText,downloadBlob:downloadBlob,shareTool:shareTool
+  };
+})();
+</script>
+</body>
+</html>
